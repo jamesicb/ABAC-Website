@@ -50,8 +50,9 @@ svg { flex: none; }
      in from where they're placed, so the logo lines up with them. */
   margin-left: calc(var(--card-x) + var(--card-w) * .085);
 }
-/* The logo (James's van artwork, cropped to the sun and lettering) */
-.brand-logo { flex: none; width: auto; height: 64px; border-radius: 12px; }
+/* The logo: the sun disc and lettering from James's van artwork, on a clear
+   background with the lettering in navy */
+.brand-logo { flex: none; width: auto; height: 60px; }
 /* Tap-to-call: the number with a phone icon, just left of the badges. Tablets
    show the icon alone and phones a "Call" button. */
 .call {
@@ -116,8 +117,8 @@ svg { flex: none; }
   /* Gap between the photo and the heading below it */
   --below: 24px;
   position: relative; padding-bottom: var(--below);
-  /* The header is 80px tall and the logo ends 72px down, so the photo
-     starts 10px below the logo */
+  /* The header is 80px tall and the logo ends 70px down, so the photo
+     starts 12px below the logo */
   margin-top: 2px;
 }
 /* Starts where the cards overlap it by the same amount as before they were
@@ -444,7 +445,7 @@ svg { flex: none; }
   /* All three badges, on their own row under the logo */
   .badges { position: static; flex-basis: 100%; justify-content: center; gap: 10px; }
   .badge { zoom: .8; }
-  .brand-logo { height: 46px; border-radius: 8px; }
+  .brand-logo { height: 46px; }
   .photo { aspect-ratio: 1 / 1; border-radius: 18px; }
   .hero-cards { margin: -48px 8px 0; }
   .card { padding: 22px 18px; border-radius: 18px; }
