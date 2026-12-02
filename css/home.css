@@ -17,6 +17,13 @@
   --white: #ffffff;
   /* Page background: a light warm stone, so the page feels less plain than white */
   --page: #f6f2eb;
+  /* Type scale: the page's text uses four sizes (uxpeak: three or four per
+     page, with weight and colour doing the rest). Labels and notes, body text,
+     titles and figures, and headings. The logo and badges are artwork. */
+  --fs-label: 13px;
+  --fs-body: 16px;
+  --fs-title: 20px;
+  --fs-head: clamp(26px, 2vw, 30px);
   --display: "Lexend", "Segoe UI", system-ui, sans-serif;
   --body: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
   /* Quote card width and how far it sits in from the page edge. The logo
@@ -28,7 +35,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; font-family: var(--body); font-size: 16px; line-height: 1.5; color: var(--ink); background: var(--page); }
+body { margin: 0; font-family: var(--body); font-size: var(--fs-body); line-height: 1.5; color: var(--ink); background: var(--page); }
 img { max-width: 100%; display: block; }
 a { color: inherit; }
 button { font: inherit; color: inherit; }
@@ -58,7 +65,7 @@ svg { flex: none; }
 .call {
   display: inline-flex; align-items: center; gap: 8px; margin-left: auto;
   margin-right: calc(32px + var(--cut, 0px) + 241px + 28px);
-  font-family: var(--display); font-weight: 600; font-size: 18px; letter-spacing: -0.01em; color: var(--navy); text-decoration: none; white-space: nowrap;
+  font-family: var(--display); font-weight: 600; font-size: var(--fs-title); letter-spacing: -0.01em; color: var(--navy); text-decoration: none; white-space: nowrap;
 }
 .call svg { width: 32px; height: 32px; padding: 7px; border-radius: 50%; background: var(--navy); fill: var(--white); }
 .call:hover .call-num { text-decoration: underline; text-underline-offset: 3px; }
@@ -91,7 +98,7 @@ svg { flex: none; }
 .sb-icon { fill: none; stroke: #176f49; stroke-width: 2.2; stroke-linejoin: round; }
 .sb-icon .sb-tick { stroke-width: 2.6; stroke-linecap: round; }
 .badge b { font-family: var(--display); font-weight: 700; font-size: 15px; line-height: 18px; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; }
-.badge small { font-size: 8.5px; line-height: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+.badge small { font-size: 10px; line-height: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
 .stars { width: 50px; height: 10px; fill: #fbbc04; }
 
 /* ---------- First section: photo with overlapping quote card ---------- */
@@ -200,6 +207,9 @@ svg { flex: none; }
   /* Outlines here are rings rather than borders: browsers round borders to whole
      pixels before the scale, which left them fainter than the others */
   --ring: calc(1px / var(--s));
+  /* Text in the card is set this much bigger, so that drawn at 0.612 it comes
+     out at the page's type sizes */
+  --k: calc(1 / .612);
 }
 .card { background: var(--white); border-radius: 24px; box-shadow: 0 0 0 var(--ring) var(--outline), 0 10px 40px rgba(15, 39, 66, .16); }
 .card {
@@ -210,14 +220,15 @@ svg { flex: none; }
      photo less those 16px gaps, it's centred on the photo instead. */
   transform: translateY(clamp(min(0px, calc(((var(--photo-h) - 32px) / var(--s) - 100%) / 2)), calc((var(--photo-h) * .4 - 16px) / var(--s) - 50%), calc((var(--photo-h) - 32px) / var(--s) - 100%)));
 }
-.card h1, .quote2 h2 { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(28px, 2.3vw, 36px); line-height: 1.1; letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
+.card h1, .quote2 h2 { margin: 0; font-family: var(--display); font-weight: 600; font-size: var(--fs-head); line-height: 1.1; letter-spacing: -0.03em; color: var(--ink); text-wrap: balance; }
 /* The page's headline (what we do, for whom) and its payoff, then the
-   heading over this home's figures. Sized up, as the card is drawn smaller. */
-.hero-sub { margin: 8px 0 0; font-size: 20.5px; line-height: 1.35; color: var(--muted); text-wrap: pretty; }
-.hero-h2 { margin: 16px 0 0; font-family: var(--display); font-weight: 600; font-size: 20.5px; line-height: 1.2; letter-spacing: -0.01em; color: var(--ink); }
-.card-sub { margin: 10px 0 20px; font-size: 16.5px; line-height: 1.4; color: var(--muted); text-wrap: pretty; }
+   heading over this home's figures, at the page's sizes (see --k) */
+.card h1 { font-size: calc(var(--fs-head) * var(--k)); }
+.hero-sub { margin: 8px 0 0; font-size: calc(var(--fs-body) * var(--k)); line-height: 1.4; color: var(--muted); text-wrap: pretty; }
+.hero-h2 { margin: 22px 0 0; font-family: var(--display); font-weight: 600; font-size: calc(var(--fs-body) * var(--k)); line-height: 1.3; letter-spacing: -0.01em; color: var(--ink); text-wrap: balance; }
+.card-sub { margin: 10px 0 20px; font-size: var(--fs-body); line-height: 1.4; color: var(--muted); text-wrap: pretty; }
 /* What happens after the form is sent */
-.form-next { margin: -14px 0 20px; font-size: 16px; line-height: 1.45; color: var(--ink); text-wrap: pretty; }
+.form-next { margin: -14px 0 20px; font-size: var(--fs-body); line-height: 1.45; color: var(--ink); text-wrap: pretty; }
 
 .lead-form { display: grid; gap: 10px; }
 .box { display: grid; border: 1.5px solid var(--field); border-radius: 14px; background: var(--white); }
@@ -225,39 +236,38 @@ svg { flex: none; }
 .cell { position: relative; display: grid; gap: 2px; padding: 10px 16px 8px; min-width: 0; border-radius: 13px; }
 .box-split .cell + .cell::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 1px; background: var(--field); }
 .cell:focus-within { box-shadow: 0 0 0 2px var(--navy-2); }
-.cell label { font-size: 13px; font-weight: 600; color: var(--ink); }
-.cell input { width: 100%; border: 0; padding: 2px 0; font: inherit; font-size: 16px; color: var(--ink); background: transparent; outline: none; }
+.cell label { font-size: var(--fs-label); font-weight: 600; color: var(--ink); }
+.cell input { width: 100%; border: 0; padding: 2px 0; font: inherit; font-size: var(--fs-body); color: var(--ink); background: transparent; outline: none; }
 .cell input::placeholder { color: #7c8797; }
 .field.has-err { box-shadow: 0 0 0 2px #b3261e; }
-.errs { margin: 0; padding: 10px 14px 10px 30px; background: #fdecea; border-radius: 10px; color: #8c1d18; font-size: 14.5px; }
+.errs { margin: 0; padding: 10px 14px 10px 30px; background: #fdecea; border-radius: 10px; color: #8c1d18; font-size: var(--fs-body); }
 .errs a { color: inherit; }
 .hp { position: absolute; left: -9999px; }
 
 .cta {
   margin-top: 8px; width: 100%; min-height: 58px; border: 0; border-radius: 12px; cursor: pointer;
   background: linear-gradient(90deg, var(--navy-2), var(--blue)); color: var(--white);
-  font-family: var(--display); font-weight: 500; font-size: 18px;
+  /* Semibold, as text on a coloured fill looks thinner */
+  font-family: var(--display); font-weight: 600; font-size: var(--fs-body);
 }
 .cta:hover { background: linear-gradient(90deg, var(--navy), var(--navy-2)); }
 .lead-form[aria-busy="true"] .cta { opacity: .7; }
-.form-foot { margin: 0; font-size: 13px; color: var(--muted); }
+.form-foot { margin: 0; font-size: var(--fs-label); color: var(--muted); }
 
 /* "This Home’s benefits from insulation": four small benefit tiles, two by two.
    The card is drawn smaller on laptops and tablets, so the labels start big. */
-.hero-tiles { container-type: inline-size; list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: auto minmax(72px, auto); gap: 12px; }
+.hero-tiles { container-type: inline-size; list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: auto minmax(72px, auto); gap: 12px; }
 /* Each tile has a heading (icon and title) over the figure for the house in the
    photo. Tiles share their rows, so the headings line up even when one wraps. */
 .hero-tiles li { grid-row: span 2; display: grid; grid-template-rows: auto 1fr; grid-template-rows: subgrid; row-gap: 0; background: var(--pale); border-radius: 16px; box-shadow: inset 0 0 0 var(--ring) var(--outline); text-align: center; color: var(--navy); }
-/* Headings as big as fits each on one line beside its icon ("Property Value
-   Increase" takes two), scaling with the tiles' width, with the padding
-   trimmed so the card stays the same height */
-.ht-head { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 15px 6px 13px; box-shadow: 0 var(--ring) 0 #ccd7e6; font-size: clamp(19px, 5cqi, 22px); font-weight: 600; line-height: 1.15; }
+/* Tile titles are labels; the figure under each is the answer */
+.ht-head { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 13px 6px 11px; box-shadow: 0 var(--ring) 0 #ccd7e6; font-size: calc(var(--fs-label) * var(--k)); font-weight: 600; line-height: 1.2; }
 
 /* ---------- Heading under the photo (and over the testimonials) ---------- */
 .why h2, .reviews h2 {
   margin: 0 auto; padding-top: 4px; padding-bottom: 44px; text-align: center;
-  font-family: var(--display); font-weight: 600; font-size: clamp(26px, 2.1vw, 34px);
-  line-height: 1.2; letter-spacing: -0.02em; color: var(--ink); text-wrap: balance;
+  font-family: var(--display); font-weight: 600; font-size: var(--fs-head);
+  line-height: 1.2; letter-spacing: -0.03em; color: var(--ink); text-wrap: balance;
 }
 
 /* ---------- Benefit tiles ---------- */
@@ -265,12 +275,12 @@ svg { flex: none; }
 .services { padding-bottom: 56px; }
 .svc-list { list-style: none; margin: 0 auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
 .svc-list li { display: grid; overflow: hidden; background: var(--white); border: 1px solid var(--outline); border-radius: 16px; }
-.svc { display: flex; flex-direction: column; align-items: center; gap: 22px; width: 100%; padding: 52px 16px 46px; border: 0; background: none; text-align: center; font-family: inherit; font-size: 18px; font-weight: 500; color: var(--navy); cursor: pointer; transition: background .2s; }
+.svc { display: flex; flex-direction: column; align-items: center; gap: 22px; width: 100%; padding: 52px 16px 46px; border: 0; background: none; text-align: center; font-family: inherit; font-size: var(--fs-title); font-weight: 400; color: var(--navy); cursor: pointer; transition: background .2s; }
 .svc:focus-visible { outline: 3px solid var(--navy-2); outline-offset: -3px; border-radius: 16px; }
 .svc-label { display: grid; gap: 6px; }
 .svc-label > span:first-child { font-weight: 600; }
-.svc-benefit { font-size: 16px; font-weight: 500; line-height: 1.35; color: var(--ink); text-wrap: balance; }
-.svc-hint { font-size: 14px; font-weight: 400; color: var(--muted); }
+.svc-benefit { font-size: var(--fs-body); font-weight: 400; line-height: 1.4; color: var(--ink); text-wrap: balance; }
+.svc-hint { font-size: var(--fs-label); font-weight: 400; color: var(--muted); }
 /* The tiles are white, so hovering tints them pale blue */
 .svc:hover { background: var(--pale); }
 .svc:hover svg { transform: translateY(-3px); }
@@ -291,20 +301,21 @@ svg { flex: none; }
 .hero-tiles svg { flex: none; width: 36px; height: 36px; }
 /* When the tiles are narrow (under about 200px each) the icon sits above the
    title, so the title gets the full width */
-@container (max-width: 412px) { .ht-head { flex-direction: column; gap: 6px; padding: 13px 8px 11px; font-size: clamp(20px, 6.2cqi, 22px); } }
+@container (max-width: 412px) { .ht-head { flex-direction: column; gap: 6px; padding: 12px 8px 10px; } }
 /* Button under the tiles, as wide as the two tiles together; it jumps to the
-   quote form beside the FAQs. Bigger type, as the card is drawn smaller. */
-.hero-cta { display: grid; place-items: center; margin-top: 14px; min-height: 66px; font-size: 21px; text-decoration: none; }
+   quote form beside the FAQs */
+.hero-cta { display: grid; place-items: center; margin-top: 12px; min-height: calc(48px * var(--k)); font-size: calc(var(--fs-body) * var(--k)); text-decoration: none; }
 /* The two "Get my free quote" buttons (in the card and on the quote form) are
    in the sun logo's golds, with navy text (white on gold would be too faint to read) */
 :is(.hero-cta, .lead-form .cta) { background: linear-gradient(90deg, #f6c437, #edb313); color: var(--navy); }
 :is(.hero-cta, .lead-form .cta):hover { background: linear-gradient(90deg, #edb313, #dba30d); }
 /* The figure for the house in the photo; it fades out and back in as the photo changes */
-.ht-body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 10px; }
-.ht-val { font-family: var(--display); font-weight: 600; font-size: 26px; line-height: 1.1; color: var(--ink); transition: opacity .3s ease; }
-.ht-note { font-size: 16px; line-height: 1.3; color: var(--muted); transition: opacity .3s ease; }
+.ht-body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 8px; }
+/* Equal-width digits, so the figures don't shift about as they change */
+.ht-val { font-family: var(--display); font-weight: 600; font-size: calc(var(--fs-title) * var(--k)); line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--ink); transition: opacity .3s ease; }
+.ht-note { font-size: calc(var(--fs-label) * var(--k)); line-height: 1.3; color: var(--muted); transition: opacity .3s ease; }
 .hero-tiles.is-swapping :is(.ht-val, .ht-note) { opacity: 0; }
-.hero-note { margin: 8px 0 0; text-align: center; font-size: 15px; color: var(--muted); }
+.hero-note { margin: 8px 0 0; text-align: center; font-size: calc(var(--fs-label) * var(--k)); line-height: 1.35; color: var(--muted); text-wrap: balance; }
 .svc sub, .more sub, .hero-tiles sub { font-size: .7em; line-height: 0; }
 
 /* ---------- Benefit details pop-up ---------- */
@@ -314,12 +325,12 @@ svg { flex: none; }
 .more-close { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 99px; background: var(--pale); cursor: pointer; }
 .more-close:hover { background: var(--line); }
 .more-close svg { width: 18px; height: 18px; fill: none; stroke: var(--navy); stroke-width: 2.4; stroke-linecap: round; }
-.more h3 { margin: 0; font-family: var(--display); font-weight: 600; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; color: var(--ink); }
-.more p { margin: 0 0 6px; font-size: 17px; line-height: 1.55; color: var(--muted); text-wrap: pretty; }
+.more h3 { margin: 0; font-family: var(--display); font-weight: 600; font-size: var(--fs-title); line-height: 1.2; letter-spacing: -0.01em; color: var(--ink); }
+.more p { margin: 0 0 6px; font-size: var(--fs-body); line-height: 1.55; color: var(--muted); text-wrap: pretty; }
 /* Keeps a figure range like €40,000–€50,000 on one line */
 .nb { white-space: nowrap; }
 .more strong { font-weight: 700; color: var(--ink); }
-.more p.more-note { margin-top: -10px; font-size: 13.5px; line-height: 1.45; }
+.more p.more-note { margin-top: -10px; font-size: var(--fs-label); line-height: 1.45; }
 .more-cta { display: grid; place-items: center; margin-top: 0; text-decoration: none; }
 /* Pop-ups after a quote form is sent (or fails to send) */
 :is(.svc svg, .more-icon, .hero-tiles svg) .f-ok { fill: var(--green); stroke: var(--green); }
@@ -327,28 +338,30 @@ svg { flex: none; }
 .more-act { justify-self: stretch; }
 /* Text links only: the "Get my free quote" buttons keep their white text */
 .more a:not(.cta) { color: var(--navy-2); }
-.sent-details { justify-self: stretch; margin: 0; padding: 12px 14px; border-radius: 10px; background: var(--pale); text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13.5px; line-height: 1.5; }
+.sent-details { justify-self: stretch; margin: 0; padding: 12px 14px; border-radius: 10px; background: var(--pale); text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--fs-label); line-height: 1.5; }
 .sent-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.more .copy { display: inline-flex; align-items: center; border: 0; border-radius: 10px; background: var(--navy-2); color: var(--white); padding: 10px 16px; font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; }
+.more .copy { display: inline-flex; align-items: center; border: 0; border-radius: 10px; background: var(--navy-2); color: var(--white); padding: 10px 16px; font-size: var(--fs-body); font-weight: 600; text-decoration: none; cursor: pointer; }
 
 /* ---------- Testimonials ---------- */
-/* Cards 1 and 3 sit level under the heading; cards 2 and 4 sit lower by half
-   of --rise. When the row scrolls into view each card rises from below the
-   screen: 1 and 3 the full --rise, 2 and 4 half as far, so all four start
+/* Two columns: cards 1 and 3 on the left, 2 and 4 on the right and lower by
+   half of --rise. When the cards scroll into view each rises from below the
+   screen: 1 and 3 the full --rise, 2 and 4 half as far, so each pair starts
    from the same line. */
 .reviews { --rise: 240px; padding-bottom: 64px; }
 .reviews h2 { padding-top: 24px; }
-.rev-list { list-style: none; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; align-items: start; }
+/* Two to a row, no wider than 1200px, so review lines run about 60 to 70
+   characters (uxpeak: 45 to 75 reads comfortably) */
+.rev-list { list-style: none; margin: 0 auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; align-items: start; max-width: 1200px; }
 .rev-list li { --start: var(--rise); --rest: 0px; }
 .rev-list li:nth-child(even) { --start: calc(var(--rise) / 2); --rest: calc(var(--rise) / 2); }
 .rev { margin-top: var(--rest); overflow: hidden; background: var(--white); border: 1px solid var(--outline); border-radius: 16px; box-shadow: 0 6px 24px rgba(15, 39, 66, .08); }
 .rev-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 40%; background: var(--pale); }
 .rev-body { display: grid; gap: 14px; padding: 20px 22px 22px; }
 .rev-stars { width: 110px; height: 22px; fill: #fbbc04; }
-.rev-lead { margin: 0; font-family: var(--display); font-weight: 600; font-size: 18px; line-height: 1.3; letter-spacing: -0.01em; color: var(--navy); text-wrap: balance; }
+.rev-lead { margin: 0; font-family: var(--display); font-weight: 600; font-size: var(--fs-title); line-height: 1.3; letter-spacing: -0.01em; color: var(--navy); text-wrap: balance; }
 .rev-quote { display: grid; gap: 10px; margin: 0; }
-.rev-quote p { margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--ink); }
-.rev-name { margin: 2px 0 0; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.rev-quote p { margin: 0; font-size: var(--fs-body); line-height: 1.55; color: var(--ink); }
+.rev-name { margin: 2px 0 0; font-size: var(--fs-label); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 /* The rise itself; js/home.js adds these classes (not when reduced motion is on) */
 .reviews.will-rise .rev { opacity: 0; transform: translateY(var(--start)); transition: transform 2.2s cubic-bezier(.2, .7, .2, 1), opacity 1s ease; }
 .reviews.will-rise li.is-up .rev { opacity: 1; transform: none; }
@@ -365,7 +378,7 @@ svg { flex: none; }
    height that fits the longest one */
 .faq.faq-measure { position: absolute; top: 0; left: 0; visibility: hidden; pointer-events: none; }
 .faq-measure .faq-item summary, .faq-measure .faq-item::details-content { transition: none; }
-.faq h2 { margin: 0 0 12px; font-family: var(--display); font-weight: 600; font-size: clamp(26px, 2.1vw, 34px); line-height: 1.2; letter-spacing: -0.02em; color: var(--ink); }
+.faq h2 { margin: 0 0 12px; font-family: var(--display); font-weight: 600; font-size: var(--fs-head); line-height: 1.2; letter-spacing: -0.03em; color: var(--ink); }
 /* The rows share out any spare height so the questions fill the panel
    when it is stretched to match the form beside it */
 .faq-list { flex: 1; display: flex; flex-direction: column; }
@@ -377,11 +390,11 @@ svg { flex: none; }
 .faq-item[open] summary { padding-bottom: 10px; }
 .faq-item summary::-webkit-details-marker { display: none; }
 .faq-item summary:focus-visible { outline: 3px solid var(--navy-2); outline-offset: 4px; border-radius: 8px; }
-.faq-item h3 { margin: 0; font-family: var(--display); font-weight: 500; font-size: 18.5px; line-height: 1.35; color: var(--navy); }
+.faq-item h3 { margin: 0; font-family: var(--display); font-weight: 500; font-size: var(--fs-title); line-height: 1.35; color: var(--navy); }
 .faq-arrow { flex: none; width: 36px; height: 36px; padding: 8px; background: var(--white); border: 1px solid #ccd7e6; border-radius: 50%; fill: none; stroke: var(--navy); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s ease, background-color .2s ease; }
 .faq-item summary:hover .faq-arrow { background: #dbe7f5; }
 .faq-item[open] .faq-arrow { transform: rotate(180deg); }
-.faq-item p { margin: 0 56px 0 0; padding-bottom: 24px; font-size: 16px; line-height: 1.55; color: var(--muted); text-wrap: pretty; }
+.faq-item p { margin: 0 56px 0 0; padding-bottom: 24px; font-size: var(--fs-body); line-height: 1.55; color: var(--muted); text-wrap: pretty; }
 /* Slide the answer open where the browser supports it; elsewhere it just appears */
 @media (prefers-reduced-motion: no-preference) {
   .faq { interpolate-size: allow-keywords; }
@@ -396,15 +409,13 @@ svg { flex: none; }
 /* Tablets: no room for the photo beside the card, so the card sits over
    the left side of a full-width photo. */
 @media (max-width: 1023px) {
-  :root { --card-w: 360px; --card-x: 24px; }
+  :root { --card-w: 420px; --card-x: 24px; }
   .photo { margin-left: 0; max-width: none; --cl: 275px; }
   /* Up to 700px tall on tall tablets */
   .first { --photo-h: clamp(520px, calc(100vh - 213px), 700px); --photo-h: clamp(520px, calc(100svh - 213px), 700px); }
   .photo-img.job-1 { --px: .65; }
   .card { padding: 28px; }
-  /* Two columns: 1 and 3 on the left, 2 and 4 lower on the right */
   .reviews { --rise: 200px; }
-  .rev-list { grid-template-columns: repeat(2, 1fr); }
   /* FAQs above the form */
   .faq-quote { grid-template-columns: minmax(0, 1fr); gap: 24px; }
 }
@@ -422,17 +433,13 @@ svg { flex: none; }
   .photo-img.job-1 { --px: .5; }
   /* The card covers the bottom of the photo here, so the controls go top left */
   .photo-ctl { top: 12px; bottom: auto; left: 12px; right: auto; }
-  .hero-cards { position: relative; top: auto; left: auto; transform: none; width: auto; max-width: 600px; min-height: 0; margin: -56px auto 0; --ring: 1px; }
+  .hero-cards { position: relative; top: auto; left: auto; transform: none; width: auto; max-width: 600px; min-height: 0; margin: -56px auto 0; --ring: 1px; --k: 1; }
   .card { transform: none; padding: 28px; border-radius: 22px; }
   .hero-tiles { grid-auto-rows: auto minmax(76px, auto); }
-  .ht-head { padding: 14px 10px 12px; font-size: 16px; }
+  .ht-head { padding: 14px 10px 12px; }
   .hero-tiles svg { width: 30px; height: 30px; }
-  .ht-val { font-size: 21px; }
-  .ht-note { font-size: 13.5px; }
-  .hero-note { font-size: 13px; }
-  .hero-cta { min-height: 58px; font-size: 18px; }
-  .hero-sub { font-size: 17px; }
-  .hero-h2 { margin-top: 18px; font-size: 18px; }
+  .hero-cta { min-height: 56px; }
+  .hero-h2 { margin-top: 20px; }
   .first { margin-top: 0; }
   .brand { margin-left: 0; }
 }
@@ -440,17 +447,16 @@ svg { flex: none; }
 @media (max-width: 640px) {
   .head-in { min-height: 64px; flex-wrap: wrap; row-gap: 10px; padding-block: 12px 14px; }
   .brand { margin-left: 8px; }
-  .call { margin-right: 0; gap: 6px; height: 40px; padding: 0 14px 0 6px; border-radius: 99px; box-shadow: inset 0 0 0 1.5px var(--navy-2); font-size: 15px; }
+  .call { margin-right: 0; gap: 6px; height: 40px; padding: 0 14px 0 6px; border-radius: 99px; box-shadow: inset 0 0 0 1.5px var(--navy-2); font-size: var(--fs-body); }
   .call svg { width: 28px; height: 28px; padding: 6px; }
   .call-word { display: inline; }
   /* All three badges, on their own row under the logo */
   .badges { position: static; flex-basis: 100%; justify-content: center; gap: 10px; }
-  .badge { zoom: .8; }
   .brand-logo { height: 46px; }
   .photo { aspect-ratio: 1 / 1; border-radius: 18px; }
   .hero-cards { margin: -48px 8px 0; }
   .card { padding: 22px 18px; border-radius: 18px; }
-  .card-sub { font-size: 16px; margin-bottom: 18px; }
+  .card-sub { margin-bottom: 18px; }
   .first { padding-bottom: 40px; }
   .why h2 { padding-bottom: 32px; }
   .services { padding-bottom: 32px; }
@@ -466,15 +472,12 @@ svg { flex: none; }
   .faq { padding-bottom: 6px; }
   .faq-item summary { gap: 14px; padding: 18px 0; }
   .faq-item[open] summary { padding-bottom: 8px; }
-  .faq-item h3 { font-size: 17px; }
+  .faq-item h3 { font-size: var(--fs-body); font-weight: 600; }
   .faq-item p { margin-right: 0; padding-bottom: 20px; }
   .faq-arrow { width: 32px; height: 32px; padding: 7px; }
   .svc-list li { border-radius: 14px; }
-  .svc { padding: 32px 10px 28px; gap: 14px; font-size: 16px; }
-  .svc-hint { font-size: 13px; }
+  .svc { padding: 32px 10px 28px; gap: 14px; font-size: var(--fs-body); }
   .more-in { padding: 36px 22px 24px; }
-  .more h3 { font-size: 22px; }
-  .more p { font-size: 16px; }
   .svc svg { width: 50px; height: 50px; }
 }
 

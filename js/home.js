@@ -177,21 +177,26 @@
   const wide = matchMedia('(min-width: 1024px)');
   // On screens wide for their height the photo frame can't use all the width
   // (see .photo's max-width in css/home.css). The card grows into that room,
-  // keeping their shape, as far as the photo's height allows; whatever is
+  // keeping its shape, as far as the photo's height allows; whatever is
   // still left is cut from the right, and the badges move in with the frame.
+  // On screens too short for the card it shrinks a little to stay inside the photo.
   function fitHero() {
     first.style.removeProperty('--s');
     document.documentElement.style.removeProperty('--cut');
-    if (!wide.matches) return;
+    // Phones: the card sits under the photo, so there's nothing to fit
+    if (getComputedStyle(heroCards).position !== 'absolute') return;
     const edge = () => first.getBoundingClientRect().right - parseFloat(getComputedStyle(first).paddingRight);
-    let spare = edge() - photo.getBoundingClientRect().right;
-    if (spare > 0.5) {
-      const ph = photo.getBoundingClientRect(), m = mainCard.getBoundingClientRect();
-      const s = parseFloat(getComputedStyle(first).getPropertyValue('--s'));
-      const grow = Math.max(1, Math.min((ph.height - 32) / m.height, (m.width + spare) / m.width));
-      if (grow > 1.001) first.style.setProperty('--s', (s * grow).toFixed(4));
-      spare = edge() - photo.getBoundingClientRect().right;
-    }
+    const ph = photo.getBoundingClientRect(), m = mainCard.getBoundingClientRect();
+    const s = parseFloat(getComputedStyle(first).getPropertyValue('--s'));
+    // As tall as the photo less 16px at the top and bottom, at most
+    const fit = (ph.height - 32) / m.height;
+    let spare = wide.matches ? edge() - ph.right : 0;
+    // Grow into spare width as far as the height allows; shrink a little if
+    // the card is too tall (not below 85%, so the text stays readable)
+    const k = Math.max(.85, spare > 0.5 ? Math.min(fit, (m.width + spare) / m.width) : Math.min(fit, 1));
+    if (Math.abs(k - 1) > 0.001) first.style.setProperty('--s', (s * k).toFixed(4));
+    if (!wide.matches) return;
+    spare = edge() - photo.getBoundingClientRect().right;
     if (spare > 0.5) document.documentElement.style.setProperty('--cut', `${Math.round(spare)}px`);
   }
   function clearCard() {
