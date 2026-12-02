@@ -83,7 +83,7 @@
   showFigures(slides[0]);
   play();
 
-  /* ---------------- Benefit tiles open their details; "Get a free quote" jumps to the form ---------------- */
+  /* ---------------- Benefit tiles open their details; "Get my free quote" jumps to the form ---------------- */
   // The quote form sits beside the FAQs (id "enquire")
   const quoteBox = document.getElementById('enquire');
   const nameInput = document.getElementById('q2-name');

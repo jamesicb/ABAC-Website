@@ -52,6 +52,16 @@ svg { flex: none; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
 .brand-text b { font-family: var(--display); font-weight: 600; font-size: 21px; letter-spacing: -0.01em; }
 .brand-text small { font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--blue); margin-top: 3px; font-weight: 600; }
+/* Tap-to-call: the number with a phone icon, just left of the badges. Tablets
+   show the icon alone and phones a "Call" button. */
+.call {
+  display: inline-flex; align-items: center; gap: 8px; margin-left: auto;
+  margin-right: calc(32px + var(--cut, 0px) + 241px + 28px);
+  font-family: var(--display); font-weight: 600; font-size: 18px; letter-spacing: -0.01em; color: var(--navy); text-decoration: none; white-space: nowrap;
+}
+.call svg { width: 32px; height: 32px; padding: 7px; border-radius: 50%; background: var(--navy); fill: var(--white); }
+.call:hover .call-num { text-decoration: underline; text-underline-offset: 3px; }
+.call-word { display: none; }
 /* Badges (10-year guarantee, Google rating, SEAI registered): hang from the top of
    the page and dip over the photo */
 .head-in { position: relative; }
@@ -218,14 +228,20 @@ svg { flex: none; }
 .eco-card p { margin: 0; font-size: 4.05cqi; line-height: 1.3; color: var(--muted); white-space: nowrap; }
 .eco-card strong { font-weight: 700; color: var(--ink); }
 .eco-card u { text-underline-offset: 3px; }
-.eco-card a { display: inline-flex; align-items: center; justify-content: center; gap: .22em; width: 82%; height: 9.12cqi; margin-top: 3px; padding: 0; border-radius: 999px; background: linear-gradient(90deg, #f6c437, #edb313); font-family: var(--display); font-size: 3.95cqi; line-height: 1.15; font-weight: 600; letter-spacing: -0.01em; color: var(--navy); text-decoration: none; }
+.eco-card a { display: inline-flex; align-items: center; justify-content: center; gap: .22em; width: 82%; height: 9.12cqi; margin-top: 3px; padding: 0; border-radius: 999px; background: transparent; box-shadow: inset 0 0 0 calc(var(--ring) * 1.5) var(--navy-2); font-family: var(--display); font-size: 3.95cqi; line-height: 1.15; font-weight: 600; letter-spacing: -0.01em; color: var(--navy-2); text-decoration: none; }
 .eco-card a svg { width: .8em; height: .8em; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 /* The whole card opens the map */
 .eco-card a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
-/* Same golds as the quote button above it */
-.eco-card:hover a { background: linear-gradient(90deg, #edb313, #dba30d); }
+/* Outlined rather than filled, so the gold quote button is the one main action */
+.eco-card:hover a { background: var(--white); color: var(--navy); }
 .card h1, .quote2 h2 { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(28px, 2.3vw, 36px); line-height: 1.1; letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
+/* The page's headline (what we do, for whom) and its payoff, then the
+   heading over this home's figures. Sized up, as the card is drawn smaller. */
+.hero-sub { margin: 8px 0 0; font-size: 20.5px; line-height: 1.35; color: var(--muted); text-wrap: pretty; }
+.hero-h2 { margin: 16px 0 0; font-family: var(--display); font-weight: 600; font-size: 20.5px; line-height: 1.2; letter-spacing: -0.01em; color: var(--ink); }
 .card-sub { margin: 10px 0 20px; font-size: 16.5px; line-height: 1.4; color: var(--muted); text-wrap: pretty; }
+/* What happens after the form is sent */
+.form-next { margin: -14px 0 20px; font-size: 16px; line-height: 1.45; color: var(--ink); text-wrap: pretty; }
 
 .lead-form { display: grid; gap: 10px; }
 .box { display: grid; border: 1.5px solid var(--field); border-radius: 14px; background: var(--white); }
@@ -252,7 +268,7 @@ svg { flex: none; }
 
 /* "This Home’s benefits from insulation": four small benefit tiles, two by two.
    The card is drawn smaller on laptops and tablets, so the labels start big. */
-.hero-tiles { container-type: inline-size; list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: auto minmax(72px, auto); gap: 12px; }
+.hero-tiles { container-type: inline-size; list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: auto minmax(72px, auto); gap: 12px; }
 /* Each tile has a heading (icon and title) over the figure for the house in the
    photo. Tiles share their rows, so the headings line up even when one wraps. */
 .hero-tiles li { grid-row: span 2; display: grid; grid-template-rows: auto 1fr; grid-template-rows: subgrid; row-gap: 0; background: var(--white); border-radius: 16px; box-shadow: inset 0 0 0 var(--ring) var(--outline); text-align: center; color: var(--navy); }
@@ -275,7 +291,9 @@ svg { flex: none; }
 .svc-list li { display: grid; overflow: hidden; background: var(--pale); border: 1px solid var(--outline); border-radius: 16px; }
 .svc { display: flex; flex-direction: column; align-items: center; gap: 22px; width: 100%; padding: 52px 16px 46px; border: 0; background: none; text-align: center; font-family: inherit; font-size: 18px; font-weight: 500; color: var(--navy); cursor: pointer; transition: background .2s; }
 .svc:focus-visible { outline: 3px solid var(--navy-2); outline-offset: -3px; border-radius: 16px; }
-.svc-label { display: grid; gap: 4px; }
+.svc-label { display: grid; gap: 6px; }
+.svc-label > span:first-child { font-weight: 600; }
+.svc-benefit { font-size: 16px; font-weight: 500; line-height: 1.35; color: var(--ink); text-wrap: balance; }
 .svc-hint { font-size: 14px; font-weight: 400; color: var(--muted); }
 .svc:hover { background: var(--white); }
 .svc:hover svg { transform: translateY(-3px); }
@@ -300,7 +318,7 @@ svg { flex: none; }
 /* Button under the tiles, as wide as the two tiles together; it jumps to the
    quote form beside the FAQs. Bigger type, as the card is drawn smaller. */
 .hero-cta { display: grid; place-items: center; margin-top: 14px; min-height: 66px; font-size: 21px; text-decoration: none; }
-/* The two "Enquire for free quote" buttons (in the card and on the quote form) are
+/* The two "Get my free quote" buttons (in the card and on the quote form) are
    in the sun logo's golds, with navy text (white on gold would be too faint to read) */
 :is(.hero-cta, .lead-form .cta) { background: linear-gradient(90deg, #f6c437, #edb313); color: var(--navy); }
 :is(.hero-cta, .lead-form .cta):hover { background: linear-gradient(90deg, #edb313, #dba30d); }
@@ -330,7 +348,7 @@ svg { flex: none; }
 :is(.svc svg, .more-icon, .hero-tiles svg) .f-ok { fill: var(--green); stroke: var(--green); }
 :is(.svc svg, .more-icon, .hero-tiles svg) .f-warn { fill: #d97706; stroke: #d97706; }
 .more-act { justify-self: stretch; }
-/* Text links only: the "Get a free quote" buttons keep their white text */
+/* Text links only: the "Get my free quote" buttons keep their white text */
 .more a:not(.cta) { color: var(--navy-2); }
 .sent-details { justify-self: stretch; margin: 0; padding: 12px 14px; border-radius: 10px; background: var(--pale); text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13.5px; line-height: 1.5; }
 .sent-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
@@ -350,6 +368,7 @@ svg { flex: none; }
 .rev-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 40%; background: var(--pale); }
 .rev-body { display: grid; gap: 14px; padding: 20px 22px 22px; }
 .rev-stars { width: 110px; height: 22px; fill: #fbbc04; }
+.rev-lead { margin: 0; font-family: var(--display); font-weight: 600; font-size: 18px; line-height: 1.3; letter-spacing: -0.01em; color: var(--navy); text-wrap: balance; }
 .rev-quote { display: grid; gap: 10px; margin: 0; }
 .rev-quote p { margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--ink); }
 .rev-name { margin: 2px 0 0; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
@@ -402,7 +421,8 @@ svg { flex: none; }
 @media (max-width: 1023px) {
   :root { --card-w: 360px; --card-x: 24px; }
   .photo { margin-left: 0; max-width: none; --cl: 275px; }
-  .first { --photo-h: clamp(520px, calc(100vh - 200px), 600px); --photo-h: clamp(520px, calc(100svh - 200px), 600px); }
+  /* Up to 700px tall on tall tablets, so both cards fit over the photo */
+  .first { --photo-h: clamp(520px, calc(100vh - 200px), 700px); --photo-h: clamp(520px, calc(100svh - 200px), 700px); }
   .photo-img.job-1 { --px: .65; }
   .card { padding: 28px; }
   .eco-card { padding: 12px 24px; }
@@ -411,6 +431,13 @@ svg { flex: none; }
   .rev-list { grid-template-columns: repeat(2, 1fr); }
   /* FAQs above the form */
   .faq-quote { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}
+
+/* Narrower screens: the call button is the phone icon alone */
+@media (max-width: 859px) {
+  .call { margin-right: calc(32px + 241px + 16px); }
+  .call-num { display: none; }
+  .call svg { width: 40px; height: 40px; padding: 10px; }
 }
 
 /* Phones: stack them, with the card overlapping the bottom of the photo. */
@@ -429,17 +456,24 @@ svg { flex: none; }
   .ht-note { font-size: 13.5px; }
   .hero-note { font-size: 13px; }
   .hero-cta { min-height: 58px; font-size: 18px; }
+  .hero-sub { font-size: 17px; }
+  .hero-h2 { margin-top: 18px; font-size: 18px; }
   .first { margin-top: 0; }
   .brand { margin-left: 0; }
 }
 
 @media (max-width: 640px) {
-  .head-in { min-height: 64px; }
+  .head-in { min-height: 64px; flex-wrap: wrap; row-gap: 10px; padding-block: 12px 14px; }
   .brand { margin-left: 8px; }
+  .call { margin-right: 0; gap: 6px; height: 40px; padding: 0 14px 0 6px; border-radius: 99px; box-shadow: inset 0 0 0 1.5px var(--navy-2); font-size: 15px; }
+  .call svg { width: 28px; height: 28px; padding: 6px; }
+  .call-word { display: inline; }
+  /* All three badges, on their own row under the logo */
+  .badges { position: static; flex-basis: 100%; justify-content: center; gap: 10px; }
+  .badge { zoom: .8; }
   .brand-mark { width: 30px; height: 30px; }
   .brand-text b { font-size: 17px; }
   .brand-text small { font-size: 9px; letter-spacing: .14em; }
-  .badges { right: 32px; }
   .photo { aspect-ratio: 1 / 1; border-radius: 18px; }
   .hero-cards { margin: -48px 8px 0; }
   .card { padding: 22px 18px; border-radius: 18px; }
@@ -479,18 +513,10 @@ svg { flex: none; }
   .svc svg { width: 50px; height: 50px; }
 }
 
-/* Small phones: only room for the SEAI badge beside the logo */
-@media (max-width: 560px) {
-  .badge:not(:last-child) { display: none; }
-}
-
 @media (max-width: 380px) {
   .box-split { grid-template-columns: 1fr; }
   .box-split .cell + .cell::before { left: 14px; right: 14px; top: 0; bottom: auto; width: auto; height: 1px; }
   .brand-text small { display: none; }
-  .badges { right: 24px; }
-  /* Narrower dot buttons so the controls stay clear of the SEAI badge */
-  .photo-ctl { gap: 0; }
-  .photo-ctl button { width: 20px; }
-  .photo-dot[aria-current="true"] { width: 26px; }
+  .brand { margin-left: 0; }
+  .call { padding-right: 12px; }
 }
