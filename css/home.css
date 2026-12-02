@@ -15,6 +15,8 @@
   --field: #b7c2d0;
   --pale: #edf3fa;
   --white: #ffffff;
+  /* Page background: a light warm stone, so the page feels less plain than white */
+  --page: #f6f2eb;
   --display: "Lexend", "Segoe UI", system-ui, sans-serif;
   --body: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
   /* Quote card width and how far it sits in from the page edge. The logo
@@ -26,7 +28,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; font-family: var(--body); font-size: 16px; line-height: 1.5; color: var(--ink); background: var(--white); }
+body { margin: 0; font-family: var(--body); font-size: 16px; line-height: 1.5; color: var(--ink); background: var(--page); }
 img { max-width: 100%; display: block; }
 a { color: inherit; }
 button { font: inherit; color: inherit; }
@@ -39,7 +41,7 @@ svg { flex: none; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
 
 /* ---------- Header ---------- */
-.site-head { background: var(--white); }
+.site-head { background: var(--page); }
 .head-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 80px; }
 .brand {
   display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--navy);
