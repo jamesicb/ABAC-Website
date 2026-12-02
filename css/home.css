@@ -264,14 +264,15 @@ svg { flex: none; }
 /* Four separate tinted tiles on white, two by two */
 .services { padding-bottom: 56px; }
 .svc-list { list-style: none; margin: 0 auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-.svc-list li { display: grid; overflow: hidden; background: var(--pale); border: 1px solid var(--outline); border-radius: 16px; }
+.svc-list li { display: grid; overflow: hidden; background: var(--white); border: 1px solid var(--outline); border-radius: 16px; }
 .svc { display: flex; flex-direction: column; align-items: center; gap: 22px; width: 100%; padding: 52px 16px 46px; border: 0; background: none; text-align: center; font-family: inherit; font-size: 18px; font-weight: 500; color: var(--navy); cursor: pointer; transition: background .2s; }
 .svc:focus-visible { outline: 3px solid var(--navy-2); outline-offset: -3px; border-radius: 16px; }
 .svc-label { display: grid; gap: 6px; }
 .svc-label > span:first-child { font-weight: 600; }
 .svc-benefit { font-size: 16px; font-weight: 500; line-height: 1.35; color: var(--ink); text-wrap: balance; }
 .svc-hint { font-size: 14px; font-weight: 400; color: var(--muted); }
-.svc:hover { background: var(--white); }
+/* The tiles are white, so hovering tints them pale blue */
+.svc:hover { background: var(--pale); }
 .svc:hover svg { transform: translateY(-3px); }
 /* Benefit icons, on the tiles and in their pop-ups */
 .svc svg, .more-icon, .hero-tiles svg { width: 64px; height: 64px; fill: none; stroke: var(--navy-2); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
@@ -359,7 +360,7 @@ svg { flex: none; }
 /* Two panels side by side, stretched to the same height */
 /* Sits above the testimonial cards so a card still rising slides up behind it */
 .faq-quote { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: stretch; padding-bottom: 72px; }
-.faq { display: flex; flex-direction: column; padding: 36px 40px 16px; background: var(--pale); border: 1px solid var(--outline); border-radius: 24px; }
+.faq { display: flex; flex-direction: column; padding: 36px 40px 16px; background: var(--white); border: 1px solid var(--outline); border-radius: 24px; }
 /* js/home.js measures an invisible copy with each answer open to find the
    height that fits the longest one */
 .faq.faq-measure { position: absolute; top: 0; left: 0; visibility: hidden; pointer-events: none; }
