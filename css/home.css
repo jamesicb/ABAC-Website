@@ -50,10 +50,8 @@ svg { flex: none; }
      in from where they're placed, so the logo lines up with them. */
   margin-left: calc(var(--card-x) + var(--card-w) * .085);
 }
-.brand-mark { flex: none; width: 36px; height: 36px; }
-.brand-text { display: flex; flex-direction: column; line-height: 1.1; }
-.brand-text b { font-family: var(--display); font-weight: 600; font-size: 21px; letter-spacing: -0.01em; }
-.brand-text small { font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--blue); margin-top: 3px; font-weight: 600; }
+/* The logo (James's van artwork, cropped to the sun and lettering) */
+.brand-logo { flex: none; width: auto; height: 64px; border-radius: 12px; }
 /* Tap-to-call: the number with a phone icon, just left of the badges. Tablets
    show the icon alone and phones a "Call" button. */
 .call {
@@ -110,17 +108,17 @@ svg { flex: none; }
      floor drops below 500px so the whole "Why Insulate" heading still shows
      without scrolling, with a little space under it. */
   --ph-ratio: calc((min(100vw, 1640px) - 2 * clamp(16px, 5vw, 80px) - var(--card-w) + var(--overlap)) * .575);
-  --ph-floor: clamp(380px, calc((100vh - 153px) / 1.1), 500px);
-  --ph-min: clamp(var(--ph-floor), calc((100vh - 170px) / 1.1), 600px);
-  --ph-max: max(var(--ph-floor), calc((100vh - 170px) / 1.1));
+  --ph-floor: clamp(380px, calc((100vh - 166px) / 1.1), 500px);
+  --ph-min: clamp(var(--ph-floor), calc((100vh - 183px) / 1.1), 600px);
+  --ph-max: max(var(--ph-floor), calc((100vh - 183px) / 1.1));
   --ph: max(var(--ph-min), min(var(--ph-ratio), var(--ph-max)));
   --photo-h: calc(var(--ph) * 1.1);
   /* Gap between the photo and the heading below it */
   --below: 24px;
   position: relative; padding-bottom: var(--below);
-  /* The header is 80px tall and the logo ends 59px down, so the photo
+  /* The header is 80px tall and the logo ends 72px down, so the photo
      starts 10px below the logo */
-  margin-top: -11px;
+  margin-top: 2px;
 }
 /* Starts where the cards overlap it by the same amount as before they were
    last shrunk (84.7% = 8.5% in + 61.2% wide + the old 15% overlap) */
@@ -188,54 +186,29 @@ svg { flex: none; }
 .photo-dot[aria-current="true"]::before { width: 18px; background: var(--white); }
 .photo-dot[aria-current="true"] { width: 30px; }
 
-/* The two cards over the photo: "This Home’s benefits from insulation" and,
-   under it, the ECOMAP card. Both are drawn at 0.612 of their size (10%,
-   then 15%, then 20% smaller), with their left side kept in line with the logo.
-   Together they reach from 16px below the photo's top to 16px above its
-   bottom; on screens too short for both, the ECOMAP card hangs below it. */
+/* The card over the photo ("This Home’s benefits from insulation"), drawn
+   at 0.612 of its size (10%, then 15%, then 20% smaller), with its left side
+   kept in line with the logo, within 16px of the photo's top and bottom. */
 .hero-cards {
-  /* A quarter of the top card's height, which grows as the card narrows */
-  --eco-h: calc(146px + (520px - var(--card-w)) * .2);
-  --eco-gap: calc(16px / var(--s));
   position: absolute; z-index: 5; top: 16px;
   left: calc(clamp(16px, 5vw, 80px) + var(--card-x)); width: var(--card-w);
   min-height: calc((var(--photo-h) - 32px) / var(--s));
-  display: flex; flex-direction: column; gap: var(--eco-gap);
+  display: flex; flex-direction: column;
   /* Shifted left by (100% - 8.5% - --s), so the visible left side stays 8.5% in */
   transform: translateX(calc((var(--s) - .915) * 100%)) scale(var(--s)); transform-origin: 100% 0;
   /* Outlines here are rings rather than borders: browsers round borders to whole
      pixels before the scale, which left them fainter than the others */
   --ring: calc(1px / var(--s));
 }
-.card, .eco-card { background: var(--pale); border-radius: 24px; box-shadow: 0 0 0 var(--ring) var(--outline), 0 10px 40px rgba(15, 39, 66, .16); }
+.card { background: var(--pale); border-radius: 24px; box-shadow: 0 0 0 var(--ring) var(--outline), 0 10px 40px rgba(15, 39, 66, .16); }
 .card {
   padding: 32px;
   /* Its middle sits 10% of the photo's height above the photo's middle where
      there's room; otherwise as near that as it can without going within 16px
-     of the photo's top or crowding the ECOMAP card. If it's taller than the
+     of the photo's top or bottom. If it's taller than the
      photo less those 16px gaps, it's centred on the photo instead. */
-  transform: translateY(clamp(min(0px, calc(((var(--photo-h) - 32px) / var(--s) - 100%) / 2)), calc((var(--photo-h) * .4 - 16px) / var(--s) - 50%), calc((var(--photo-h) - 32px) / var(--s) - 100% - var(--eco-gap) - var(--eco-h))));
+  transform: translateY(clamp(min(0px, calc(((var(--photo-h) - 32px) / var(--s) - 100%) / 2)), calc((var(--photo-h) * .4 - 16px) / var(--s) - 50%), calc((var(--photo-h) - 32px) / var(--s) - 100%)));
 }
-/* Its three lines form an inverted triangle, each on one line and
-   centred, with equal steps: the title fills the card's width (98%) and is
-   the largest, the next line is 90% as wide, and the link is a pill 82%
-   as wide whose text is just smaller than that line. All three scale with
-   the card's width (cqi), so the shape holds at any size. */
-.eco-card {
-  position: relative; flex: none; margin-top: auto; height: var(--eco-h);
-  display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px;
-  padding: 12px 24px; container-type: inline-size; text-align: center;
-}
-.eco-card h2 { margin: 0; font-family: var(--display); font-weight: 600; font-size: 5.85cqi; line-height: 1.12; letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; }
-.eco-card p { margin: 0; font-size: 4.05cqi; line-height: 1.3; color: var(--muted); white-space: nowrap; }
-.eco-card strong { font-weight: 700; color: var(--ink); }
-.eco-card u { text-underline-offset: 3px; }
-.eco-card a { display: inline-flex; align-items: center; justify-content: center; gap: .22em; width: 82%; height: 9.12cqi; margin-top: 3px; padding: 0; border-radius: 999px; background: transparent; box-shadow: inset 0 0 0 calc(var(--ring) * 1.5) var(--navy-2); font-family: var(--display); font-size: 3.95cqi; line-height: 1.15; font-weight: 600; letter-spacing: -0.01em; color: var(--navy-2); text-decoration: none; }
-.eco-card a svg { width: .8em; height: .8em; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-/* The whole card opens the map */
-.eco-card a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
-/* Outlined rather than filled, so the gold quote button is the one main action */
-.eco-card:hover a { background: var(--white); color: var(--navy); }
 .card h1, .quote2 h2 { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(28px, 2.3vw, 36px); line-height: 1.1; letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
 /* The page's headline (what we do, for whom) and its payoff, then the
    heading over this home's figures. Sized up, as the card is drawn smaller. */
@@ -423,11 +396,10 @@ svg { flex: none; }
 @media (max-width: 1023px) {
   :root { --card-w: 360px; --card-x: 24px; }
   .photo { margin-left: 0; max-width: none; --cl: 275px; }
-  /* Up to 700px tall on tall tablets, so both cards fit over the photo */
-  .first { --photo-h: clamp(520px, calc(100vh - 200px), 700px); --photo-h: clamp(520px, calc(100svh - 200px), 700px); }
+  /* Up to 700px tall on tall tablets */
+  .first { --photo-h: clamp(520px, calc(100vh - 213px), 700px); --photo-h: clamp(520px, calc(100svh - 213px), 700px); }
   .photo-img.job-1 { --px: .65; }
   .card { padding: 28px; }
-  .eco-card { padding: 12px 24px; }
   /* Two columns: 1 and 3 on the left, 2 and 4 lower on the right */
   .reviews { --rise: 200px; }
   .rev-list { grid-template-columns: repeat(2, 1fr); }
@@ -448,9 +420,8 @@ svg { flex: none; }
   .photo-img.job-1 { --px: .5; }
   /* The card covers the bottom of the photo here, so the controls go top left */
   .photo-ctl { top: 12px; bottom: auto; left: 12px; right: auto; }
-  .hero-cards { position: relative; top: auto; left: auto; transform: none; width: auto; max-width: 600px; min-height: 0; margin: -56px auto 0; gap: 12px; --ring: 1px; }
+  .hero-cards { position: relative; top: auto; left: auto; transform: none; width: auto; max-width: 600px; min-height: 0; margin: -56px auto 0; --ring: 1px; }
   .card { transform: none; padding: 28px; border-radius: 22px; }
-  .eco-card { height: auto; margin-top: 0; padding: 14px 24px; border-radius: 22px; }
   .hero-tiles { grid-auto-rows: auto minmax(76px, auto); }
   .ht-head { padding: 14px 10px 12px; font-size: 16px; }
   .hero-tiles svg { width: 30px; height: 30px; }
@@ -473,20 +444,10 @@ svg { flex: none; }
   /* All three badges, on their own row under the logo */
   .badges { position: static; flex-basis: 100%; justify-content: center; gap: 10px; }
   .badge { zoom: .8; }
-  .brand-mark { width: 30px; height: 30px; }
-  .brand-text b { font-size: 17px; }
-  .brand-text small { font-size: 9px; letter-spacing: .14em; }
+  .brand-logo { height: 46px; border-radius: 8px; }
   .photo { aspect-ratio: 1 / 1; border-radius: 18px; }
   .hero-cards { margin: -48px 8px 0; }
   .card { padding: 22px 18px; border-radius: 18px; }
-  .eco-card { padding: 12px 18px; border-radius: 18px; }
-  /* The narrowest phones (320px) would need tiny text, so the lines wrap there */
-  @container (max-width: 250px) {
-    .eco-card :is(h2, p) { white-space: normal; text-wrap: balance; }
-    .eco-card h2 { font-size: 19px; }
-    .eco-card p { font-size: 14.5px; }
-    .eco-card a { height: auto; padding: .7em 0; font-size: 14px; }
-  }
   .card-sub { font-size: 16px; margin-bottom: 18px; }
   .first { padding-bottom: 40px; }
   .why h2 { padding-bottom: 32px; }
@@ -518,7 +479,7 @@ svg { flex: none; }
 @media (max-width: 380px) {
   .box-split { grid-template-columns: 1fr; }
   .box-split .cell + .cell::before { left: 14px; right: 14px; top: 0; bottom: auto; width: auto; height: 1px; }
-  .brand-text small { display: none; }
+  .brand-logo { height: 42px; }
   .brand { margin-left: 0; }
   .call { padding-right: 12px; }
 }

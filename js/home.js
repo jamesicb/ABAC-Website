@@ -164,12 +164,11 @@
     addEventListener('resize', refit);
   }
 
-  /* ---------------- ECOMAP card: keep the section below clear of it ---------------- */
-  // On screens too short for both cards over the photo, the ECOMAP card hangs
-  // below it. The heading and tiles under the photo move down just enough to
-  // clear it (the heading only when it's beside the card, not off to its right).
+  /* ---------------- Card over the photo: fit it, and keep the section below clear of it ---------------- */
+  // If a screen is too short for the card over the photo, the card hangs
+  // below it. The heading and tiles under the photo then move down just enough
+  // to clear it (the heading only when it's beside the card, not off to its right).
   const heroCards = document.querySelector('.hero-cards');
-  const ecoCard = document.querySelector('.eco-card');
   const whyTitle = document.getElementById('why-title');
   const svcList = document.querySelector('.svc-list');
   const first = document.querySelector('.first');
@@ -177,7 +176,7 @@
   const mainCard = document.querySelector('.card');
   const wide = matchMedia('(min-width: 1024px)');
   // On screens wide for their height the photo frame can't use all the width
-  // (see .photo's max-width in css/home.css). The cards grow into that room,
+  // (see .photo's max-width in css/home.css). The card grows into that room,
   // keeping their shape, as far as the photo's height allows; whatever is
   // still left is cut from the right, and the badges move in with the frame.
   function fitHero() {
@@ -187,38 +186,38 @@
     const edge = () => first.getBoundingClientRect().right - parseFloat(getComputedStyle(first).paddingRight);
     let spare = edge() - photo.getBoundingClientRect().right;
     if (spare > 0.5) {
-      const ph = photo.getBoundingClientRect(), m = mainCard.getBoundingClientRect(), e = ecoCard.getBoundingClientRect();
+      const ph = photo.getBoundingClientRect(), m = mainCard.getBoundingClientRect();
       const s = parseFloat(getComputedStyle(first).getPropertyValue('--s'));
-      const grow = Math.max(1, Math.min((ph.height - 32) / (m.height + 16 + e.height), (m.width + spare) / m.width));
+      const grow = Math.max(1, Math.min((ph.height - 32) / m.height, (m.width + spare) / m.width));
       if (grow > 1.001) first.style.setProperty('--s', (s * grow).toFixed(4));
       spare = edge() - photo.getBoundingClientRect().right;
     }
     if (spare > 0.5) document.documentElement.style.setProperty('--cut', `${Math.round(spare)}px`);
   }
-  function clearEco() {
+  function clearCard() {
     whyTitle.style.marginTop = '';
     svcList.style.marginTop = '';
     if (getComputedStyle(heroCards).position !== 'absolute') return;
     const gap = 24;
-    const eco = ecoCard.getBoundingClientRect();
+    const card = mainCard.getBoundingClientRect();
     const text = document.createRange();
     text.selectNodeContents(whyTitle);
     const t = text.getBoundingClientRect();
-    if (t.left < eco.right + gap && t.right > eco.left - gap && t.top < eco.bottom + gap) {
-      whyTitle.style.marginTop = `${Math.ceil(eco.bottom + gap - t.top)}px`;
+    if (t.left < card.right + gap && t.right > card.left - gap && t.top < card.bottom + gap) {
+      whyTitle.style.marginTop = `${Math.ceil(card.bottom + gap - t.top)}px`;
     }
     const tiles = svcList.getBoundingClientRect();
-    if (tiles.top < eco.bottom + gap) svcList.style.marginTop = `${Math.ceil(eco.bottom + gap - tiles.top)}px`;
+    if (tiles.top < card.bottom + gap) svcList.style.marginTop = `${Math.ceil(card.bottom + gap - tiles.top)}px`;
   }
-  if (heroCards && ecoCard && whyTitle && svcList && first && photo && mainCard) {
+  if (heroCards && whyTitle && svcList && first && photo && mainCard) {
     let queued = false;
     const refit = () => {
       if (queued) return;
       queued = true;
-      requestAnimationFrame(() => { queued = false; fitHero(); clearEco(); });
+      requestAnimationFrame(() => { queued = false; fitHero(); clearCard(); });
     };
     fitHero();
-    clearEco();
+    clearCard();
     if (document.fonts) document.fonts.ready.then(refit);
     addEventListener('resize', refit);
   }

@@ -391,7 +391,7 @@
     const mail = `mailto:${QUOTE_EMAIL}?subject=${encodeURIComponent('Quote request')}&body=${encodeURIComponent(text)}`;
     showStatus('fail', `
       <strong>Your request didn't send. Your details are still in the form.</strong>
-      <span>Please try again, call <a href="tel:+353863654911">086 365 4911</a>, or email the details below to <a href="mailto:${QUOTE_EMAIL}">${QUOTE_EMAIL}</a>.</span>
+      <span>Please try again, call <a href="tel:+35318483115">(01) 848 3115</a>, or email the details below to <a href="mailto:${QUOTE_EMAIL}">${QUOTE_EMAIL}</a>.</span>
       <pre id="fallback-text"></pre>
       <span style="display:flex;flex-wrap:wrap;gap:8px">
         <button type="button" class="btn btn-dark copy" id="copy-btn">Copy details</button>
@@ -447,7 +447,7 @@
       if (!res.ok || String(body.success) !== 'true') throw new Error(body.message || `HTTP ${res.status}`);
       form.reset();
       const first = data.name.trim().split(/\s+/)[0].replace(/[<>&"']/g, '');
-      showStatus('ok', `<strong>Thanks, ${first}. Your quote request has been sent.</strong><span>We'll be in touch on the number you gave us. If it's urgent, call <a href="tel:+353863654911">086 365 4911</a>.</span>`);
+      showStatus('ok', `<strong>Thanks, ${first}. Your quote request has been sent.</strong><span>We'll be in touch on the number you gave us. If it's urgent, call <a href="tel:+35318483115">(01) 848 3115</a>.</span>`);
     } catch (err) {
       showFallback(text);
     } finally {
