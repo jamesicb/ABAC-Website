@@ -246,18 +246,21 @@
     };
     // Legacy anon keys are JWTs and go in Authorization too; new publishable keys go in apikey only.
     if (SUPABASE_ANON_KEY.startsWith('eyJ')) headers.Authorization = `Bearer ${SUPABASE_ANON_KEY}`;
-    const res = await fetch(`${SUPABASE_URL.replace(/\/+$/, '')}/rest/v1/quote_enquiries`, {
-      method: 'POST',
-      headers,
-      body: JSON.stringify({
-        name: data.name.trim(),
-        phone: data.phone.trim(),
-        email: data.email ? data.email.trim() : null,
-        address: data.address.trim(),
-        form: kind,
-      }),
-      signal,
+    const row = {
+      name: data.name.trim(),
+      phone: data.phone.trim(),
+      email: data.email ? data.email.trim() : null,
+      address: data.address.trim(),
+      form: kind,
+    };
+    const message = data.message ? data.message.trim() : '';
+    const insert = (r) => fetch(`${SUPABASE_URL.replace(/\/+$/, '')}/rest/v1/quote_enquiries`, {
+      method: 'POST', headers, body: JSON.stringify(r), signal,
     });
+    let res = await insert(message ? { ...row, message } : row);
+    // Until the message column is added (supabase/quote_enquiries.sql), save the rest;
+    // the emailed copy still carries the message
+    if (res.status === 400 && message) res = await insert(row);
     if (!res.ok) throw new Error(`Supabase HTTP ${res.status}`);
   }
 
@@ -278,7 +281,7 @@
     // Only call it sent when FormSubmit says it accepted the request.
     if (!res.ok || String(body.success) !== 'true') throw new Error(body.message || `HTTP ${res.status}`);
   }
-  const LABELS = { name: 'Name', phone: 'Phone', email: 'Email', address: 'Address', service: 'Interested in' };
+  const LABELS = { name: 'Name', phone: 'Phone', email: 'Email', address: 'Address', message: 'Message', service: 'Interested in' };
   const checks = {
     name: (v) => (v.trim().length >= 2 ? '' : 'Enter your name.'),
     phone: (v) => (v.replace(/\D/g, '').length >= 7 ? '' : 'Enter a phone number with at least 7 digits.'),
@@ -388,4 +391,29 @@
     });
   }
   document.querySelectorAll('.lead-form').forEach(setupQuoteForm);
+
+  /* ---------------- "See your home with a new finish" ---------------- */
+  // Its script (and everything it loads) waits until the section is near or a
+  // link to it is used, so the rest of the page loads no slower
+  const vis = document.getElementById('visualise');
+  if (vis) {
+    let loaded = false;
+    const loadVis = () => {
+      if (loaded) return;
+      loaded = true;
+      const s = document.createElement('script');
+      s.src = 'js/visualiser.js?v=20261204a';
+      s.async = true;
+      document.head.append(s);
+    };
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) { io.disconnect(); loadVis(); }
+      }, { rootMargin: '600px 0px' });
+      io.observe(vis);
+    } else {
+      loadVis();
+    }
+    document.querySelectorAll('[data-vis-open]').forEach((a) => a.addEventListener('click', loadVis));
+  }
 })();

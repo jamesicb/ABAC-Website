@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/home.css?v=20261202g">
+<link rel="stylesheet" href="css/home.css?v=20261204a">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -84,6 +84,8 @@
         <button class="photo-dot" type="button" aria-label="Show job 6 of 7" aria-current="false"></button>
         <button class="photo-dot" type="button" aria-label="Show job 7 of 7" aria-current="false"></button>
       </div>
+      <!-- Tablets and laptops: the link to the preview sits on the photo (on phones it's in the card) -->
+      <a class="photo-try" href="#visualise" data-vis-open><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M14.5 2.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg>Try a new finish on your home</a>
     </div>
 
     <div class="hero-cards">
@@ -99,6 +101,7 @@
       </ul>
       <p class="hero-note">(All values are estimates and vary between houses)</p>
       <a class="cta hero-cta" href="#enquire">Get my free quote</a>
+      <a class="hero-alt" href="#visualise" data-vis-open>Try a new finish on your home</a>
     </div>
     </div>
   </section>
@@ -134,6 +137,155 @@
         </button>
       </li>
     </ul>
+  </section>
+
+  <!-- "See your home with a new finish": the homeowner adds a photo of their house,
+       marks it, picks a finish and gets an AI preview. js/visualiser.js runs it (loaded
+       by js/home.js as the section comes near); api/ makes the previews. Photos are
+       never stored. Finishes, colours and reference photos: assets/finishes/finishes.json -->
+  <section class="vis wrap" id="visualise" aria-labelledby="vis-title">
+    <div class="vis-panel">
+      <div class="vis-head">
+        <h2 id="vis-title">See your home with a new finish</h2>
+        <p class="vis-lede">Add a photo of the front of your house, choose a finish, and see a preview in about half a minute.</p>
+        <ol class="vis-steps">
+          <li data-step="photo" aria-current="step">Photo</li>
+          <li data-step="house">Your house</li>
+          <li data-step="finish">Finish</li>
+          <li data-step="preview">Preview</li>
+        </ol>
+      </div>
+
+      <div class="vis-body" data-step="photo">
+        <div class="vis-stage">
+          <div class="vis-drop">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30 32 10l24 20"/><path d="M14 25v29h36V25"/><path d="M27 54V40h10v14"/><path d="M19 32h7v6h-7zM38 32h7v6h-7z"/></svg>
+            <p class="vis-drop-text">Drop a photo of your house here</p>
+            <p class="vis-small">Or use the buttons beside this box.</p>
+          </div>
+          <div class="vis-frame" hidden>
+            <div class="vis-photo">
+              <img class="vis-before" alt="Your photo of your house">
+              <div class="vis-after"><img alt="Preview of your house with the new finish"></div>
+              <div class="vis-shade" aria-hidden="true"></div>
+            </div>
+            <div class="vis-box" tabindex="0" role="application" aria-roledescription="adjustable box" aria-label="Box around your house" aria-describedby="vis-keys">
+              <span class="vis-handle" data-h="nw" aria-hidden="true"></span>
+              <span class="vis-handle" data-h="ne" aria-hidden="true"></span>
+              <span class="vis-handle" data-h="sw" aria-hidden="true"></span>
+              <span class="vis-handle" data-h="se" aria-hidden="true"></span>
+            </div>
+            <span class="vis-tag vis-tag-before" aria-hidden="true">Before</span>
+            <span class="vis-tag vis-tag-after" aria-hidden="true">After</span>
+            <span class="vis-divider" aria-hidden="true"></span>
+            <input class="vis-range" type="range" min="0" max="100" value="50" aria-label="Compare your photo with the preview">
+            <div class="vis-busy" hidden>
+              <p class="vis-busy-text">Making your preview</p>
+              <div class="vis-bar" aria-hidden="true"><span></span></div>
+              <p class="vis-busy-sub">This usually takes 20 to 40 seconds.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="vis-side">
+          <div class="vis-pane" data-pane="photo">
+            <h3 tabindex="-1">Add a photo of your house</h3>
+            <ul class="vis-tips">
+              <li>Stand across the road, facing the house.</li>
+              <li>Get the whole front in, from the ground to the roof.</li>
+              <li>Take it in daylight.</li>
+            </ul>
+            <div class="vis-consent">
+              <input type="checkbox" id="vis-consent" aria-describedby="vis-consent-err">
+              <label for="vis-consent">This is my home, or I have the owner&rsquo;s permission. I agree to the photo being sent to Google&rsquo;s AI service to make the preview. We don&rsquo;t keep your photo.</label>
+            </div>
+            <p class="vis-small"><a href="privacy.html#preview">How we handle your photo</a></p>
+            <p class="vis-field-err" id="vis-consent-err" hidden>Tick the box to add your photo.</p>
+            <div class="vis-actions">
+              <button class="cta vis-go" type="button" data-pick="library">Choose a photo</button>
+              <button class="vis-btn" type="button" data-pick="camera" hidden>Take a photo</button>
+            </div>
+            <input class="vis-file" type="file" accept="image/*,.heic,.heif" hidden>
+            <input class="vis-camera" type="file" accept="image/*" capture="environment" hidden>
+            <p class="vis-small">A JPEG, PNG or iPhone (HEIC) photo, up to 40 MB.</p>
+            <p class="vis-status" hidden></p>
+          </div>
+
+          <div class="vis-pane" data-pane="house" hidden>
+            <h3 tabindex="-1">Mark your house</h3>
+            <p class="vis-found" hidden>We&rsquo;ve put the box where we think your house is.</p>
+            <p>Drag the box or its corners so it covers just your house, from the ground to the top of the roof. Leave out the houses next door. You can also tap where a corner should go.</p>
+            <p class="vis-small" id="vis-keys">With a keyboard, select the box, then use the arrow keys to move it, and Shift with the arrow keys to change its size.</p>
+            <div class="vis-actions">
+              <button class="cta vis-go" type="button" data-go="finish">Next: choose a finish</button>
+              <button class="vis-link" type="button" data-go="photo">Use a different photo</button>
+            </div>
+          </div>
+
+          <div class="vis-pane" data-pane="finish" hidden>
+            <h3 tabindex="-1">Choose a finish</h3>
+            <form class="vis-form" novalidate>
+              <fieldset class="vis-set vis-groups"><legend>Type of finish</legend><div class="vis-cards"></div></fieldset>
+              <fieldset class="vis-set vis-finishes"><legend>Finish</legend><div class="vis-pills"></div><p class="vis-blurb vis-small"></p></fieldset>
+              <fieldset class="vis-set vis-colours"><legend>Colour</legend><div class="vis-swatches"></div></fieldset>
+              <div class="vis-set vis-main-pointing" hidden>
+                <label for="vis-pointing-main">Pointing colour</label>
+                <select id="vis-pointing-main" name="pointingMain"></select>
+              </div>
+              <fieldset class="vis-set vis-areas">
+                <legend>Brick on part of the house</legend>
+                <p class="vis-brick-note vis-small" hidden>Your ground floor looks like brick now, so we&rsquo;ve started with brick there. You can change this.</p>
+                <div class="vis-pills"></div>
+                <div class="vis-area-brick" hidden>
+                  <p class="vis-sub">Brick colour</p>
+                  <div class="vis-swatches"></div>
+                  <label for="vis-pointing-area">Pointing colour</label>
+                  <select id="vis-pointing-area" name="pointingArea"></select>
+                </div>
+              </fieldset>
+              <details class="vis-set vis-extras">
+                <summary>Add details <span class="vis-small">(quoins, a band, new sills)</span></summary>
+                <div class="vis-extra-fields">
+                  <label for="vis-quoins">Corner quoins</label><select id="vis-quoins" name="quoins"></select>
+                  <label for="vis-band">Decorative band</label><select id="vis-band" name="band"></select>
+                  <label for="vis-sills">Window sills</label><select id="vis-sills" name="sills"></select>
+                </div>
+              </details>
+              <div class="vis-actions">
+                <button class="cta vis-go" type="submit">Show my preview</button>
+                <button class="vis-link" type="button" data-go="house">Back: move the box</button>
+              </div>
+              <p class="vis-left vis-small" hidden></p>
+            </form>
+          </div>
+
+          <div class="vis-pane" data-pane="preview" hidden>
+            <h3 tabindex="-1">Your preview</h3>
+            <ul class="vis-summary"></ul>
+            <p class="vis-note">Illustrative preview. Your finished home may differ.</p>
+            <div class="vis-actions">
+              <button class="cta vis-quote" type="button">Get a quote for this look</button>
+              <div class="vis-row">
+                <button class="vis-btn" type="button" data-go="finish">Try another finish</button>
+                <a class="vis-btn vis-download" href="#" download="my-home-preview.jpg">Download</a>
+              </div>
+              <button class="vis-link" type="button" data-go="photo">Start again with a new photo</button>
+            </div>
+            <p class="vis-left vis-small" hidden></p>
+          </div>
+
+          <div class="vis-alert" role="alert" hidden>
+            <p class="vis-alert-msg"></p>
+            <div class="vis-row">
+              <button class="vis-btn vis-retry" type="button">Try again</button>
+              <a class="vis-link vis-to-quote" href="#enquire">Get a free quote instead</a>
+            </div>
+          </div>
+          <div class="vis-turnstile"></div>
+          <p class="vis-live sr" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="reviews" aria-labelledby="reviews-title">
@@ -262,6 +414,12 @@
             <input id="q2-address" name="address" autocomplete="street-address" required placeholder="House, street and area">
           </div>
         </div>
+        <div class="box">
+          <div class="cell field">
+            <label for="q2-message">Message <span class="opt">(optional)</span></label>
+            <textarea id="q2-message" name="message" rows="2" maxlength="1000" placeholder="Anything you'd like us to know"></textarea>
+          </div>
+        </div>
         <ul class="errs" hidden></ul>
         <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
         <button class="cta" type="submit">Get my free quote</button>
@@ -337,6 +495,6 @@
   </dialog>
 </main>
 
-<script src="js/home.js?v=20261202g"></script>
+<script src="js/home.js?v=20261204a"></script>
 </body>
 </html>

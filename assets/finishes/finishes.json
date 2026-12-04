@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "_about": "Finishes offered in the 'See your home with a new finish' preview. Edit this file to add or change finishes, colours and reference photos; no code changes are needed. Every 'texture' line is sent to the AI with the reference photos. Lines marked needsReview were written from the photos and should be checked by Absolute Acrylics.",
+  "groups": [
+    { "id": "render", "name": "Render", "blurb": "Smooth, clean walls in one colour", "card": "assets/finishes/render/acrylic-white-house.webp" },
+    { "id": "dash", "name": "Dash", "blurb": "Marble chip dash with a sparkling, pebbly texture", "card": "assets/finishes/dash/white-house.webp" },
+    { "id": "brick", "name": "Brick", "blurb": "Brick for the whole house", "card": "assets/finishes/replicated-brick/russet-wall.webp" }
+  ],
+  "finishes": [
+    {
+      "id": "acrylic",
+      "group": "render",
+      "name": "Acrylic render",
+      "blurb": "Thin-coat textured render, our most popular finish",
+      "card": "assets/finishes/render/acrylic-white-house.webp",
+      "texture": "Thin-coat textured acrylic render: an even, fine sand-grain texture (about 1 to 1.5 mm grain), matt, one uniform colour across the whole wall, no visible joints, with crisp straight edges at corners and around windows and doors.",
+      "needsReview": true,
+      "refs": ["assets/finishes/render/acrylic-texture-closeup.webp"],
+      "colours": [
+        { "id": "matt-white", "name": "Matt White", "swatch": "#f4f2ec", "description": "clean matt white", "refs": ["assets/finishes/render/acrylic-white-house.webp", "assets/finishes/render/acrylic-white-extension.webp"] },
+        { "id": "cream", "name": "Cream", "swatch": "#efe6cc", "description": "soft warm cream, like magnolia", "needsReview": true, "refs": ["assets/finishes/render/acrylic-cream-house.webp", "assets/finishes/render/acrylic-cream-house-2.webp"] }
+      ]
+    },
+    {
+      "id": "m1",
+      "group": "render",
+      "name": "Coloured cement render (M1)",
+      "blurb": "Through-coloured mineral render",
+      "card": "assets/finishes/render/m1-house-1.webp",
+      "texture": "Through-coloured cement-based render: a matt, mineral-looking surface with a slightly coarser scraped texture than acrylic render and very slight natural variation in tone, no joints.",
+      "needsReview": true,
+      "refs": [],
+      "colours": [
+        { "id": "white", "name": "White", "swatch": "#f1f0eb", "description": "off-white mineral white", "needsReview": true, "refs": ["assets/finishes/render/m1-house-1.webp", "assets/finishes/render/m1-house-2.webp"] }
+      ]
+    },
+    {
+      "id": "painted",
+      "group": "render",
+      "name": "Painted finish",
+      "blurb": "Smooth render, painted",
+      "card": "assets/finishes/render/painted-white-house.webp",
+      "texture": "Smooth render painted with masonry paint: flat, even colour, matt with no sheen, and only a very light texture.",
+      "needsReview": true,
+      "refs": [],
+      "colours": [
+        { "id": "white", "name": "White", "swatch": "#fbfbf8", "description": "bright white", "refs": ["assets/finishes/render/painted-white-house.webp", "assets/finishes/render/painted-white-house-2.webp"] }
+      ]
+    },
+    {
+      "id": "marble-dash",
+      "group": "dash",
+      "name": "Marble chip dash",
+      "blurb": "Hard-wearing dash in a choice of blends",
+      "card": "assets/finishes/dash/white-house.webp",
+      "texture": "Marble chip dry dash: small angular crushed marble chips (about 3 to 6 mm) pressed into a base coat so they cover the whole wall in a dense, pebbly texture that catches the light with many small highlights and shadows. Blended colours are evenly scattered chips, not patches.",
+      "needsReview": true,
+      "refs": ["assets/finishes/dash/white-closeup.webp"],
+      "colours": [
+        { "id": "white", "name": "White", "swatch": "#f2f1ec", "description": "all-white marble chips", "refs": ["assets/finishes/dash/white-house.webp", "assets/finishes/dash/white-closeup.webp"] },
+        { "id": "white-10-brown", "name": "White with 10% brown", "swatch": "#ebe5da", "description": "white chips with about one in ten light-brown chips evenly scattered", "refs": ["assets/finishes/dash/white-10-brown-house.webp"] },
+        { "id": "white-10-red", "name": "White with 10% red", "swatch": "#efe6e3", "description": "white chips with about one in ten red chips evenly scattered", "needsReview": true, "refs": ["assets/finishes/dash/white-10-red-house.webp", "assets/finishes/dash/white-red-chip-closeup.webp"] },
+        { "id": "white-20-brown", "name": "White with 20% brown", "swatch": "#e2d9cb", "description": "white chips with about one in five light-brown chips evenly scattered", "refs": ["assets/finishes/dash/white-20-brown-house.webp"] },
+        { "id": "red", "name": "Red", "swatch": "#c8805f", "description": "terracotta-red chips, reading as a warm orange-red wall", "needsReview": true, "refs": ["assets/finishes/dash/red-house.webp"] },
+        { "id": "black-white", "name": "Black and white", "swatch": "#bdbcb8", "description": "a salt-and-pepper mix of white and black chips that reads as light grey from across the road", "refs": ["assets/finishes/dash/black-white-house.webp", "assets/finishes/dash/black-white-house-2.webp"] },
+        { "id": "durite", "name": "Durite", "swatch": "#a9a69d", "description": "a speckled mix of grey, brown and white chips that reads as a mid grey-brown", "needsReview": true, "refs": ["assets/finishes/dash/durite-house.webp", "assets/finishes/dash/durite-house-2.webp"] }
+      ]
+    },
+    {
+      "id": "replicated-brick",
+      "group": "brick",
+      "name": "Replicated brick",
+      "blurb": "Render shaped and coloured to look like brick",
+      "card": "assets/finishes/replicated-brick/russet-wall.webp",
+      "texture": "Replicated (render) brick: render cut and coloured to look like brick, with smooth-faced rectangular bricks in stretcher bond and recessed light grey mortar lines about 10 mm wide. Flatter and more even than real brick, with slight variation in tone from brick to brick.",
+      "needsReview": true,
+      "refs": [],
+      "colours": [
+        { "id": "coral", "name": "Coral", "swatch": "#c7835d", "description": "orange-pink terracotta", "refs": ["assets/finishes/replicated-brick/coral-closeup.webp", "assets/finishes/replicated-brick/coral-wall.webp"] },
+        { "id": "russet", "name": "Russet", "swatch": "#a5583d", "description": "warm red-brown", "refs": ["assets/finishes/replicated-brick/russet-closeup.webp", "assets/finishes/replicated-brick/russet-wall.webp"] },
+        { "id": "rustic", "name": "Rustic", "swatch": "#9a5a43", "description": "deeper brown-red with a little variation between bricks", "refs": ["assets/finishes/replicated-brick/rustic-closeup.webp", "assets/finishes/replicated-brick/rustic-wall.webp"] }
+      ]
+    },
+    {
+      "id": "brick-slips",
+      "group": "brick",
+      "name": "Genuine brick slips",
+      "blurb": "Real brick cut to 20 mm",
+      "card": "assets/finishes/brick-slips/rustic-red-house.webp",
+      "texture": "Genuine brick slips: real fired brick cut to 20 mm, laid in stretcher bond with recessed mortar pointing about 10 mm wide. Natural variation in colour from brick to brick and a slightly rough face; 'rustic' bricks have a fine scratched texture.",
+      "needsReview": true,
+      "useBrickColours": true,
+      "refs": [],
+      "colours": []
+    }
+  ],
+  "brickColours": [
+    { "id": "rustic-red", "name": "Rustic Red", "swatch": "#803418", "description": "mid red with a fine scratched texture", "refs": ["assets/finishes/brick-slips/rustic-red-grey-pointing.webp", "assets/finishes/brick-slips/rustic-red-house.webp"] },
+    { "id": "natural-red", "name": "Natural Red", "swatch": "#8a3415", "description": "bright orange-red, smooth with a fine speckle", "refs": ["assets/finishes/brick-slips/natural-red-grey-pointing.webp", "assets/finishes/brick-slips/natural-red-house.webp"] },
+    { "id": "agena-rustic", "name": "Agena Rustic", "swatch": "#73422e", "description": "dark red-brown with some darker, almost purple bricks", "refs": ["assets/finishes/brick-slips/agena-rustic-grey-pointing.webp"] },
+    { "id": "rustic-anatolia", "name": "Rustic Anatolia", "swatch": "#8a6751", "description": "muted brown, tan and soft red mix", "refs": ["assets/finishes/brick-slips/rustic-anatolia-grey-pointing.webp", "assets/finishes/brick-slips/rustic-anatolia-house.webp"] },
+    { "id": "rustic-smooth-light-cream", "name": "Rustic Smooth Light Cream", "swatch": "#e5c6a1", "description": "warm buff cream with a smooth face", "refs": ["assets/finishes/brick-slips/rustic-smooth-light-cream-buff-pointing.webp", "assets/finishes/brick-slips/light-cream-house.webp"] },
+    { "id": "rustic-natural-light-cream", "name": "Rustic Natural Light Cream", "swatch": "#dbcab0", "description": "pale cream with a fine scratched texture", "refs": ["assets/finishes/brick-slips/rustic-natural-light-cream-white-pointing.webp", "assets/finishes/brick-slips/light-cream-house.webp"] },
+    { "id": "fern-stone", "name": "Fern Stone (stone effect)", "swatch": "#b5a48d", "description": "stone-effect slips: irregular rectangular blocks in grey, beige and sandstone with rough split faces", "needsReview": true, "refs": ["assets/finishes/brick-slips/fern-stone-grey-pointing.webp", "assets/finishes/brick-slips/fern-stone-house.webp"] }
+  ],
+  "pointing": [
+    { "id": "dark-grey", "name": "Dark grey", "swatch": "#55575a" },
+    { "id": "grey", "name": "Grey", "swatch": "#9a9b9b" },
+    { "id": "cream", "name": "Cream", "swatch": "#e6dcc4" },
+    { "id": "buff", "name": "Buff", "swatch": "#d2b98f" },
+    { "id": "white", "name": "White", "swatch": "#f4f3ef" }
+  ],
+  "brickAreas": [
+    { "id": "none", "name": "None" },
+    { "id": "ground-floor", "name": "Ground floor", "instruction": "the whole ground-floor front wall, from the ground up to the underside of the first-floor window sills", "refs": ["assets/finishes/brick-slips/job-ground-floor-with-dash.webp"] },
+    { "id": "plinth", "name": "Plinth band", "instruction": "a plinth band about 450 mm high along the bottom of the walls, just above the ground" },
+    { "id": "door-surround", "name": "Door and porch surround", "instruction": "a surround around the front door and porch opening, about one brick-length wide", "refs": ["assets/finishes/brick-slips/job-door-arch.webp"] }
+  ],
+  "details": {
+    "quoins": [
+      { "id": "none", "name": "None" },
+      { "id": "staggered", "name": "Staggered", "instruction": "raised quoin stones at the front corners of the house, alternating long and short blocks", "needsReview": true, "refs": ["assets/finishes/details/quoins-staggered.webp"] },
+      { "id": "inline", "name": "Inline", "instruction": "raised quoin stones at the front corners of the house, equal-length blocks stacked in a straight line", "needsReview": true, "refs": ["assets/finishes/details/quoins-inline.webp"] },
+      { "id": "inverted", "name": "Inverted", "instruction": "inverted quoin stones at the front corners of the house, set back into the wall rather than raised", "needsReview": true, "refs": ["assets/finishes/details/quoins-inverted.webp"] }
+    ],
+    "bands": [
+      { "id": "none", "name": "None" },
+      { "id": "band", "name": "Decorative band", "instruction": "a smooth raised render band about 150 mm high running across the front between the ground floor and first floor", "needsReview": true }
+    ],
+    "sills": [
+      { "id": "none", "name": "Keep existing" },
+      { "id": "white", "name": "White", "instruction": "new white powder-coated aluminium window sills", "refs": ["assets/finishes/details/sill-white.webp"] },
+      { "id": "black", "name": "Black", "instruction": "new black powder-coated aluminium window sills", "refs": ["assets/finishes/details/sill-black.webp"] },
+      { "id": "ivory", "name": "Ivory", "instruction": "new ivory powder-coated aluminium window sills", "refs": ["assets/finishes/details/sill-ivory.webp"] }
+    ]
+  }
+}

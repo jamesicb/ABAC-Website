@@ -29,6 +29,13 @@ create policy "Website can add enquiries"
   to anon
   with check (contacted = false);
 
+-- An optional message from the form (the home preview fills it in with the
+-- finish the homeowner chose). Added December 2026; safe to run again.
+alter table public.quote_enquiries add column if not exists message text;
+alter table public.quote_enquiries drop constraint if exists quote_enquiries_message_length;
+alter table public.quote_enquiries add constraint quote_enquiries_message_length
+  check (message is null or char_length(message) <= 1000);
+
 -- Visitors get insert only: no reading, editing or deleting other people's details.
 revoke all on table public.quote_enquiries from anon, authenticated;
-grant insert (name, phone, email, address, form) on table public.quote_enquiries to anon;
+grant insert (name, phone, email, address, form, message) on table public.quote_enquiries to anon;

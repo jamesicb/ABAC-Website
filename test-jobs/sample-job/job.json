@@ -1,0 +1,14 @@
+{
+  "name": "Sample: a finished house from the site, given a different finish",
+  "notes": "Uses a photo already on the website. Replace with past jobs that have real before and after photos.",
+  "choice": {
+    "finish": "acrylic",
+    "colour": "cream",
+    "brickArea": "ground-floor",
+    "brickColour": "natural-red",
+    "pointing": "dark-grey",
+    "quoins": "none",
+    "band": "none",
+    "sills": "black"
+  }
+}

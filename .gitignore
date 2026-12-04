@@ -1,0 +1,8 @@
+# Homeowners' photos and AI previews used for testing are never committed
+test-jobs/*/before.*
+test-jobs/*/after.*
+test-jobs/*/out/
+test-jobs/report.html
+!test-jobs/sample-job/before.webp
+# Local settings for the preview (the real file lives outside public_html)
+visualiser-config.php
