@@ -1,6 +1,9 @@
 <?php
 // Settings for "See your home with a new finish".
 //
+// Until the Gemini key and both Turnstile keys are filled in, the section on
+// the home page says the preview is resting and offers the quote form.
+//
 // Copy this file to the folder ABOVE public_html, named exactly:
 //   domains/absoluteacrylics.com/private/visualiser-config.php
 // (hPanel > Files > File Manager: open domains/absoluteacrylics.com, make a
@@ -30,14 +33,15 @@ return [
     'mode' => 'crop',                  // 'crop' (edit the marked house only) or 'describe'
     'daily_previews' => 10,            // per visitor per day
     'daily_checks' => 40,
-    'monthly_cap_eur' => 40.0,         // the feature rests for the rest of the month once reached
+    'monthly_cap_eur' => 50.0,         // the feature rests for the rest of the month once reached
     'max_upload_bytes' => 6 * 1024 * 1024,
 
     // Cloudflare Turnstile (free): dash.cloudflare.com > Turnstile > Add site
     'turnstile_site_key' => 'PASTE-SITE-KEY',
     'turnstile_secret' => 'PASTE-SECRET-KEY',
 
-    // hPanel > Databases > MySQL Databases: the database, user and password you created
+    // hPanel > Databases > MySQL Databases: the database, user and password.
+    // The tables are made automatically the first time the preview is used.
     'db' => [
         'dsn' => 'mysql:host=127.0.0.1;port=3306;dbname=u685553127_visualiser;charset=utf8mb4',
         'user' => 'u685553127_visualiser',

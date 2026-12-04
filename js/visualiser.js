@@ -664,7 +664,8 @@
     if (!info || !info.ok || !info.available) {
       $$('[data-pick]').forEach((b) => { b.hidden = true; });
       drop.classList.add('is-off');
-      return showError('unavailable');
+      return showError('unavailable', info && info.reason === 'cap' ? null
+        : "The preview isn't available just now. We'd still be glad to give you a free quote.");
     }
     state.info = info;
     noteLeft(info);

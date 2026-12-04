@@ -1,6 +1,6 @@
 -- Tables for the preview's daily limits and monthly spending cap.
--- Run once in hPanel > Databases > phpMyAdmin (SQL tab) on the database
--- named in the settings file. Holds no photos and no personal details:
+-- api/_lib/bootstrap.php makes them the first time the preview is used (or run
+-- this in phpMyAdmin). Holds no photos and no personal details:
 -- visitors are counted by a hashed key, and old counts are cleared out.
 CREATE TABLE IF NOT EXISTS vis_daily (
   visitor  CHAR(64) NOT NULL,

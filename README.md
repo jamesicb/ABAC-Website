@@ -63,7 +63,7 @@ The link to it is on the hero photo on tablets and laptops, and in the card on p
 - Limits: 10 previews and 40 photo checks per visitor per day (counted against
   a hashed IP address, cleared after a few days; a preview that fails isn't
   counted), Cloudflare Turnstile against scripts, and a monthly spending cap
-  (€40) after which the section says the preview is resting until next month.
+  (€50) after which the section says the preview is resting until next month.
 - Errors (not a house, too big, wrong type, the day's limit, the AI not
   answering, the feature resting) each say what to do and offer the quote form.
 
@@ -86,13 +86,14 @@ The settings live in one file outside `public_html`, never in the repository:
    and required for visitors in Ireland), create an API key.
 2. **Turnstile**: in the Cloudflare dashboard, Turnstile > Add widget, for
    `absoluteacrylics.com`, "Managed". Copy the site key and the secret key.
-3. **Database**: in hPanel > Databases > MySQL Databases, create a database and
-   user, then run `api/_lib/schema.sql` in phpMyAdmin. The app connects to
-   `127.0.0.1`.
+3. **Database**: in hPanel > Databases > MySQL Databases, a database and user.
+   The tables (`api/_lib/schema.sql`) are made automatically the first time the
+   preview is used. The app connects to `127.0.0.1`.
 4. **hash_secret** and **test_token**: two long random strings.
-5. **monthly_cap_eur**: the most it may spend in a month (default 40).
+5. **monthly_cap_eur**: the most it may spend in a month (default 50).
 
-`'enabled' => false` switches the section to "resting" at once.
+`'enabled' => false` switches the section to "resting" at once. It also rests
+until the Gemini key and both Turnstile keys are filled in.
 
 ### Trying it locally
 

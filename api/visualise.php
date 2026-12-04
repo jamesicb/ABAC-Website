@@ -7,8 +7,8 @@ Vis::boot();
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') Vis::fail(405, 'bad_request', 'Use POST.');
 @set_time_limit(150);
 
-Vis::requireHuman();
 Vis::requireBudget();
+Vis::requireHuman();
 
 $choice = json_decode((string) ($_POST['choice'] ?? ''), true);
 $box = json_decode((string) ($_POST['box'] ?? ''), true);

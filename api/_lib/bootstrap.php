@@ -32,7 +32,7 @@ final class Vis
             'allowed_origins' => [],
             'daily_previews' => 10,
             'daily_checks' => 40,
-            'monthly_cap_eur' => 40.0,
+            'monthly_cap_eur' => 50.0,
             'usd_to_eur' => 0.92,
             'max_upload_bytes' => 6 * 1024 * 1024,
             'test_max_upload_bytes' => 20 * 1024 * 1024,
@@ -97,19 +97,36 @@ final class Vis
 
     public static function monthCostEur(): float
     {
-        $st = self::db()->prepare('SELECT cost_micros FROM vis_month WHERE month = ?');
-        $st->execute([gmdate('Y-m')]);
+        // Always the first query of a request: if the tables aren't there yet, make them
+        try {
+            $st = self::db()->prepare('SELECT cost_micros FROM vis_month WHERE month = ?');
+            $st->execute([gmdate('Y-m')]);
+        } catch (PDOException) {
+            self::db()->exec((string) file_get_contents(__DIR__ . '/schema.sql'));
+            $st = self::db()->prepare('SELECT cost_micros FROM vis_month WHERE month = ?');
+            $st->execute([gmdate('Y-m')]);
+        }
         $micros = (int) ($st->fetchColumn() ?: 0);
         return $micros / 1e6;
+    }
+
+    /** Whether every key the live preview needs has been filled in (the stand-in AI needs none). */
+    public static function keysSet(): bool
+    {
+        if ((self::$cfg['provider'] ?? 'gemini') === 'mock') return true;
+        $set = fn ($v) => is_string($v) && $v !== '' && !str_starts_with($v, 'PASTE');
+        return $set(self::$cfg['gemini']['api_key'] ?? '') && $set(self::$cfg['turnstile_site_key']) && $set(self::$cfg['turnstile_secret']);
     }
 
     /** Whether the feature is on, and how many previews this visitor has left today. */
     public static function status(): array
     {
-        $available = (bool) self::$cfg['enabled'] && self::monthCostEur() < (float) self::$cfg['monthly_cap_eur'];
+        $on = (bool) self::$cfg['enabled'] && self::keysSet();
+        $underCap = self::monthCostEur() < (float) self::$cfg['monthly_cap_eur'];
         $used = self::usedToday('previews');
         return [
-            'available' => $available,
+            'available' => $on && $underCap,
+            'reason' => !$on ? 'off' : (!$underCap ? 'cap' : ''),
             'remaining' => max(0, (int) self::$cfg['daily_previews'] - $used),
             'limit' => (int) self::$cfg['daily_previews'],
         ];
@@ -152,7 +169,10 @@ final class Vis
     /** Stops before calling the AI if this month's spending cap has been reached. */
     public static function requireBudget(): void
     {
-        if (!(bool) self::$cfg['enabled'] || self::monthCostEur() >= (float) self::$cfg['monthly_cap_eur']) {
+        if (!(bool) self::$cfg['enabled'] || !self::keysSet()) {
+            self::fail(503, 'unavailable', "The preview isn't available just now. We'd still be glad to give you a free quote.");
+        }
+        if (self::monthCostEur() >= (float) self::$cfg['monthly_cap_eur']) {
             self::fail(503, 'unavailable', "The preview is resting until next month. We'd still be glad to give you a free quote.");
         }
     }
@@ -189,7 +209,7 @@ final class Vis
     {
         if (self::$isTest) return;
         $secret = (string) self::$cfg['turnstile_secret'];
-        if ($secret === '') return; // not configured (local testing only)
+        if ($secret === '' && (self::$cfg['provider'] ?? '') === 'mock') return; // local testing only
         $token = (string) ($_POST['turnstile'] ?? '');
         if ($token === '') self::fail(403, 'bot', 'Please complete the quick check that you are not a robot, then try again.');
         $ch = curl_init('https://challenges.cloudflare.com/turnstile/v0/siteverify');

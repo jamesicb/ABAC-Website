@@ -7,8 +7,8 @@ require __DIR__ . '/_lib/bootstrap.php';
 Vis::boot();
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') Vis::fail(405, 'bad_request', 'Use POST.');
 
-Vis::requireHuman();
 Vis::requireBudget();
+Vis::requireHuman();
 Vis::spendAllowance('checks');
 $img = Vis::uploadedPhoto();
 $small = Imaging::jpeg(Imaging::fit($img, 768), 80);
