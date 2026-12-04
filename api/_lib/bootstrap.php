@@ -78,10 +78,10 @@ final class Vis
         $c = self::$cfg['db'] ?? null;
         if (!is_array($c)) self::fail(503, 'unavailable', 'The preview is not set up yet.');
         try {
-            self::$db = new PDO((string) $c['dsn'], (string) ($c['user'] ?? ''), (string) ($c['pass'] ?? ''), [
-                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-            ]);
+            $opts = [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC];
+            // MySQL counts rows an UPDATE matched, not only those it changed (see bump())
+            if (str_starts_with((string) $c['dsn'], 'mysql:')) $opts[PDO::MYSQL_ATTR_FOUND_ROWS] = true;
+            self::$db = new PDO((string) $c['dsn'], (string) ($c['user'] ?? ''), (string) ($c['pass'] ?? ''), $opts);
         } catch (Throwable) {
             self::fail(503, 'unavailable', 'The preview is resting for a moment.');
         }
@@ -133,12 +133,10 @@ final class Vis
         $db = self::db();
         $day = gmdate('Y-m-d');
         $v = self::visitor();
-        $up = $db->prepare("UPDATE vis_daily SET $col = $col + 1 WHERE visitor = ? AND day = ?");
-        $up->execute([$v, $day]);
-        if ($up->rowCount() === 0) {
-            $db->prepare("INSERT INTO vis_daily (visitor, day, previews, checks) VALUES (?, ?, ?, ?)")
-               ->execute([$v, $day, $col === 'previews' ? 1 : 0, $col === 'checks' ? 1 : 0]);
-        }
+        self::bump(
+            "UPDATE vis_daily SET $col = $col + 1 WHERE visitor = ? AND day = ?", [$v, $day],
+            'INSERT INTO vis_daily (visitor, day, previews, checks) VALUES (?, ?, ?, ?)', [$v, $day, $col === 'previews' ? 1 : 0, $col === 'checks' ? 1 : 0]
+        );
         // Old counts are of no further use: clear them out now and then
         if (random_int(1, 50) === 1) $db->prepare('DELETE FROM vis_daily WHERE day < ?')->execute([gmdate('Y-m-d', time() - 3 * 86400)]);
     }
@@ -163,14 +161,27 @@ final class Vis
     {
         $eur = $usd * (float) self::$cfg['usd_to_eur'];
         $micros = (int) round($eur * 1e6);
-        $db = self::db();
         $m = gmdate('Y-m');
-        $up = $db->prepare('UPDATE vis_month SET cost_micros = cost_micros + ?, previews = previews + ? WHERE month = ?');
-        $up->execute([$micros, $isPreview ? 1 : 0, $m]);
-        if ($up->rowCount() === 0) {
-            $db->prepare('INSERT INTO vis_month (month, cost_micros, previews) VALUES (?, ?, ?)')->execute([$m, $micros, $isPreview ? 1 : 0]);
-        }
+        self::bump(
+            'UPDATE vis_month SET cost_micros = cost_micros + ?, previews = previews + ? WHERE month = ?', [$micros, $isPreview ? 1 : 0, $m],
+            'INSERT INTO vis_month (month, cost_micros, previews) VALUES (?, ?, ?)', [$m, $micros, $isPreview ? 1 : 0]
+        );
         return $eur;
+    }
+
+    /** Adds to a counter row, creating it the first time (works on MySQL and SQLite). */
+    private static function bump(string $update, array $up, string $insert, array $in): void
+    {
+        $db = self::db();
+        $st = $db->prepare($update);
+        $st->execute($up);
+        if ($st->rowCount() > 0) return;
+        try {
+            $db->prepare($insert)->execute($in);
+        } catch (PDOException) {
+            // Another request created the row a moment ago: add to it instead
+            $db->prepare($update)->execute($up);
+        }
     }
 
     /** Cloudflare Turnstile: proves a person (not a script) is using the page. */
