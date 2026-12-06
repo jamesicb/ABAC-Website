@@ -402,7 +402,7 @@
       if (loaded) return;
       loaded = true;
       const s = document.createElement('script');
-      s.src = 'js/visualiser.js?v=20261204a';
+      s.src = 'js/visualiser.js?v=20261206a';
       s.async = true;
       document.head.append(s);
     };

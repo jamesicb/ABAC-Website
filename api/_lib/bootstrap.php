@@ -14,10 +14,23 @@ final class Vis
     public static array $cfg = [];
     private static ?PDO $db = null;
     public static bool $isTest = false;
+    /** The allowance this request has used, given back if the request then breaks. */
+    private static ?string $spent = null;
 
     /** Loads the settings file that sits outside public_html (never in the repo). */
     public static function boot(): void
     {
+        // Anything that breaks still answers in JSON the page understands; test runs
+        // also get the error itself. Nothing about the photo is ever written out.
+        set_exception_handler(function (Throwable $e): void {
+            self::broke(get_class($e) . ': ' . $e->getMessage() . ' @ ' . basename($e->getFile()) . ':' . $e->getLine());
+        });
+        register_shutdown_function(function (): void {
+            $e = error_get_last();
+            if ($e && in_array($e['type'], [E_ERROR, E_CORE_ERROR, E_COMPILE_ERROR, E_PARSE], true)) {
+                self::broke($e['message'] . ' @ ' . basename((string) $e['file']) . ':' . $e['line']);
+            }
+        });
         header('Content-Type: application/json; charset=utf-8');
         header('Cache-Control: no-store');
         header('X-Content-Type-Options: nosniff');
@@ -58,6 +71,20 @@ final class Vis
     }
 
     /** @param array<string,mixed> $extra */
+    private static function broke(string $detail): void
+    {
+        try {
+            if (self::$spent) self::refundAllowance(self::$spent);
+        } catch (Throwable) {
+        }
+        if (!headers_sent()) {
+            http_response_code(500);
+            header('Content-Type: application/json; charset=utf-8');
+        }
+        echo json_encode(['ok' => false, 'error' => 'server_error', 'message' => 'Something went wrong on our side. Please try again in a minute.']
+            + (self::$isTest ? ['debug' => $detail] : []), JSON_UNESCAPED_SLASHES);
+    }
+
     public static function fail(int $status, string $code, string $message, array $extra = []): never
     {
         http_response_code($status);
@@ -154,6 +181,7 @@ final class Vis
             "UPDATE vis_daily SET $col = $col + 1 WHERE visitor = ? AND day = ?", [$v, $day],
             'INSERT INTO vis_daily (visitor, day, previews, checks) VALUES (?, ?, ?, ?)', [$v, $day, $col === 'previews' ? 1 : 0, $col === 'checks' ? 1 : 0]
         );
+        self::$spent = $col;
         // Old counts are of no further use: clear them out now and then
         if (random_int(1, 50) === 1) $db->prepare('DELETE FROM vis_daily WHERE day < ?')->execute([gmdate('Y-m-d', time() - 3 * 86400)]);
     }

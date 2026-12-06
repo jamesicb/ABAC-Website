@@ -336,7 +336,7 @@
       return;
     }
     if (res.error === 'not_house') return showError('not_house', res.message, pickAgain);
-    if (res.error === 'ai_failed' || res.error === 'network') {
+    if (res.error === 'ai_failed' || res.error === 'network' || res.error === 'server_error') {
       // The check only helps: carry on, with the box for the homeowner to place
       state.box = [...DEFAULT_BOX];
       state.brick = false;
@@ -593,7 +593,7 @@
     if (!res.ok) {
       setBusy(false);
       noteLeft(res.remaining !== undefined ? res : null);
-      const again = ['ai_failed', 'network', 'bot'].includes(res.error);
+      const again = ['ai_failed', 'network', 'bot', 'server_error'].includes(res.error);
       return showError(res.error, res.message, again ? { retry: makePreview } : {});
     }
     afterImg.src = res.image;
