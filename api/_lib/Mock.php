@@ -20,6 +20,11 @@ final class MockProvider implements ImageEditor, PhotoChecker
         imagefilter($img, IMG_FILTER_BRIGHTNESS, 45);
         imagefilter($img, IMG_FILTER_COLORIZE, 18, 12, -6);
         imagefilter($img, IMG_FILTER_SMOOTH, 6);
+        // For testing the check that previews line up: a redrawn (mirrored) scene
+        static $calls = 0;
+        $calls++;
+        $flip = $this->cfg['flip'] ?? '';
+        if ($flip === 'always' || ($flip === 'once' && $calls === 1)) imageflip($img, IMG_FLIP_HORIZONTAL);
         return ['jpeg' => Imaging::jpeg($img, 85), 'cost_usd' => 0.0];
     }
 

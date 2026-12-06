@@ -103,6 +103,50 @@ final class Imaging
      * @param array{0:int,1:int,2:int,3:int} $rect area the edit covers, in base pixels
      * @param array{0:int,1:int,2:int,3:int} $box  marked house box, in base pixels
      */
+    /**
+     * How well the outlines (windows, doors, roof edges) inside $box line up
+     * between two same-sized pictures, from -1 to 1. An edit that keeps the
+     * house where it was scores well above 0.15 even when the wall texture
+     * changes; one where the AI redrew the scene from another angle scores
+     * near 0. $box is [x, y, w, h].
+     */
+    public static function structureMatch(GdImage $a, GdImage $b, array $box, int $n = 24): float
+    {
+        $outline = function (GdImage $im) use ($box, $n): array {
+            $s = imagecreatetruecolor($n, $n);
+            imagecopyresampled($s, $im, 0, 0, (int) $box[0], (int) $box[1], $n, $n, max(1, (int) $box[2]), max(1, (int) $box[3]));
+            $g = [];
+            for ($y = 0; $y < $n; $y++) {
+                for ($x = 0; $x < $n; $x++) {
+                    $c = imagecolorat($s, $x, $y);
+                    $g[$y][$x] = 0.299 * (($c >> 16) & 255) + 0.587 * (($c >> 8) & 255) + 0.114 * ($c & 255);
+                }
+            }
+            $e = [];
+            for ($y = 0; $y < $n - 1; $y++) {
+                for ($x = 0; $x < $n - 1; $x++) {
+                    $e[] = abs($g[$y][$x + 1] - $g[$y][$x]) + abs($g[$y + 1][$x] - $g[$y][$x]);
+                }
+            }
+            return $e;
+        };
+        $p = $outline($a);
+        $q = $outline($b);
+        $k = count($p);
+        $mp = array_sum($p) / $k;
+        $mq = array_sum($q) / $k;
+        $sxy = $sxx = $syy = 0.0;
+        for ($i = 0; $i < $k; $i++) {
+            $dx = $p[$i] - $mp;
+            $dy = $q[$i] - $mq;
+            $sxy += $dx * $dy;
+            $sxx += $dx * $dx;
+            $syy += $dy * $dy;
+        }
+        if ($sxx < 1e-6 || $syy < 1e-6) return 1.0; // a plain wall: nothing to compare
+        return $sxy / sqrt($sxx * $syy);
+    }
+
     public static function blendBack(GdImage $base, GdImage $edit, array $rect, array $box): GdImage
     {
         [$rx, $ry, $rw, $rh] = $rect;

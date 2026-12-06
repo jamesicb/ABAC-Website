@@ -593,7 +593,7 @@
     if (!res.ok) {
       setBusy(false);
       noteLeft(res.remaining !== undefined ? res : null);
-      const again = ['ai_failed', 'network', 'bot', 'server_error'].includes(res.error);
+      const again = ['ai_failed', 'network', 'bot', 'server_error', 'unclear'].includes(res.error);
       return showError(res.error, res.message, again ? { retry: makePreview } : {});
     }
     afterImg.src = res.image;
