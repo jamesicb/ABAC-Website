@@ -46,22 +46,22 @@ svg { flex: none; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
 
 /* ---------- Header ---------- */
-.site-head { background: var(--page); }
+.site-head { background: var(--navy); }
 .head-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 80px; }
 .brand {
   display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--navy);
 }
 /* The logo: the sun disc and lettering from James's van artwork, on a clear
-   background with the lettering in navy */
+   background with the lettering in white, on the navy header */
 .brand-logo { flex: none; width: auto; height: 60px; }
 /* Tap-to-call: the number with a phone icon, just left of the badges. Tablets
    show the icon alone and phones a "Call" button. */
 .call {
   display: inline-flex; align-items: center; gap: 8px; margin-left: auto;
   margin-right: calc(32px + var(--cut, 0px) + 241px + 28px);
-  font-family: var(--display); font-weight: 600; font-size: var(--fs-title); letter-spacing: -0.01em; color: var(--navy); text-decoration: none; white-space: nowrap;
+  font-family: var(--display); font-weight: 600; font-size: var(--fs-title); letter-spacing: -0.01em; color: var(--white); text-decoration: none; white-space: nowrap;
 }
-.call svg { width: 32px; height: 32px; padding: 7px; border-radius: 50%; background: var(--navy); fill: var(--white); }
+.call svg { width: 32px; height: 32px; padding: 7px; border-radius: 50%; background: var(--white); fill: var(--navy); }
 .call:hover .call-num { text-decoration: underline; text-underline-offset: 3px; }
 .call-word { display: none; }
 /* Badges (10-year guarantee, Google rating, SEAI registered): hang from the top of
@@ -117,6 +117,8 @@ svg { flex: none; }
   /* The header is 80px tall and the logo ends 70px down, so the photo
      starts 12px below the logo */
   margin-top: 2px;
+  /* A gap between the navy header and the photo */
+  padding-top: 20px;
 }
 /* Full width of the page, in line with the logo */
 .photo {
@@ -401,7 +403,7 @@ svg { flex: none; }
 @media (max-width: 640px) {
   .head-in { min-height: 64px; flex-wrap: wrap; row-gap: 10px; padding-block: 12px 14px; }
   .brand { margin-left: 8px; }
-  .call { margin-right: 0; gap: 6px; height: 40px; padding: 0 14px 0 6px; border-radius: 99px; box-shadow: inset 0 0 0 1.5px var(--navy-2); font-size: var(--fs-body); }
+  .call { margin-right: 0; gap: 6px; height: 40px; padding: 0 14px 0 6px; border-radius: 99px; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .55); font-size: var(--fs-body); }
   .call svg { width: 28px; height: 28px; padding: 6px; }
   .call-word { display: inline; }
   /* All three badges, on their own row under the logo */
