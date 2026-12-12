@@ -4,6 +4,9 @@ declare(strict_types=1);
 /** Image helpers on GD: load, resize, crop, and blend an edited crop back in. */
 final class Imaging
 {
+    /** How far past the box the edit fades out, as a share of the box's longer side. */
+    public const FADE = 0.025;
+
     /** Loads a JPEG, PNG or WebP and turns it upright using its EXIF orientation. */
     public static function load(string $path): ?GdImage
     {
@@ -96,8 +99,8 @@ final class Imaging
 
     /**
      * Puts an edited copy of $rect back over $base. Inside the marked box the edit
-     * shows in full; across the margin around it the edit fades out, so everything
-     * beyond the margin (the neighbours) stays exactly as photographed. The edit's
+     * shows in full; in a short band just outside it the edit fades out, so everything
+     * beyond (the neighbours) stays exactly as photographed. The edit's
      * colours are first nudged to match the original in that margin, so the seam
      * doesn't show if the model shifted the overall tone.
      * @param array{0:int,1:int,2:int,3:int} $rect area the edit covers, in base pixels
@@ -147,7 +150,7 @@ final class Imaging
         return $sxy / sqrt($sxx * $syy);
     }
 
-    public static function blendBack(GdImage $base, GdImage $edit, array $rect, array $box): GdImage
+    public static function blendBack(GdImage $base, GdImage $edit, array $rect, array $box, ?float $fade = self::FADE): GdImage
     {
         [$rx, $ry, $rw, $rh] = $rect;
         $edit = self::resize($edit, $rw, $rh);
@@ -179,15 +182,20 @@ final class Imaging
         $ix1 = min($bx + $bw, $rx + $rw); $iy1 = min($by + $bh, $ry + $rh);
         if ($ix1 > $ix && $iy1 > $iy) imagecopy($out, $edit, $ix, $iy, $ix - $rx, $iy - $ry, $ix1 - $ix, $iy1 - $iy);
 
-        // The margin fades from the edit (at the box edge) to the original (at the rect edge)
+        // Just outside the box the edit fades into the original. A short fade keeps the
+        // edge clean: across a wide one the new and old walls show through each other
+        // as a smeared double image. (null fades across the whole margin, as before.)
+        $f = $fade === null ? PHP_INT_MAX : max(3, (int) round($fade * max($bw, $bh)));
+        $fx0 = max($rx, $bx - $f); $fy0 = max($ry, $by - $f);
+        $fx1 = min($rx + $rw, $bx + $bw + $f); $fy1 = min($ry + $rh, $by + $bh + $f);
         for ($y = 0; $y < $rh; $y++) {
             $gy = $ry + $y;
             for ($x = 0; $x < $rw; $x++) {
                 $gx = $rx + $x;
                 if ($gx >= $bx && $gx < $bx + $bw && $gy >= $by && $gy < $by + $bh) continue;
                 $t = min(
-                    self::ramp($gx, $bx, $rx, $bx + $bw, $rx + $rw),
-                    self::ramp($gy, $by, $ry, $by + $bh, $ry + $rh)
+                    self::ramp($gx, $bx, $fx0, $bx + $bw, $fx1),
+                    self::ramp($gy, $by, $fy0, $by + $bh, $fy1)
                 );
                 if ($t <= 0) continue;
                 $a = imagecolorat($edit, $x, $y); $b = imagecolorat($out, $gx, $gy);
