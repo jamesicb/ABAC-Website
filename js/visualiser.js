@@ -654,8 +654,13 @@
     const r = photo.getBoundingClientRect();
     setPos(Math.round(clamp((e.clientX - r.left) / r.width, 0, 1) * 1000) / 10);
   };
+  // Stop the browser picking up the photo itself (its drag-the-image gesture),
+  // which cancels the slide after the first few pixels
+  frame.addEventListener('dragstart', (e) => e.preventDefault());
+  frame.querySelectorAll('img').forEach((img) => { img.draggable = false; });
   frame.addEventListener('pointerdown', (e) => {
     if (state.step !== 'preview' || state.busy || e.button > 0) return;
+    if (e.pointerType === 'mouse') e.preventDefault();
     sliding = e.pointerId;
     frame.setPointerCapture(e.pointerId);
     slideTo(e);
