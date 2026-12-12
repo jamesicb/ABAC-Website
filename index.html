@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/home.css?v=20261212c">
+<link rel="stylesheet" href="css/home.css?v=20261212d">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -60,10 +60,10 @@
 <main id="main">
   <section class="first wrap" aria-labelledby="hero-title">
     <div class="photo" role="group" aria-label="Finished jobs">
-      <!-- Each photo can carry its own house's figures for the four tiles in the card below:
+      <!-- Each photo can carry its own house's figures for the benefits box on it (.photo-ben):
            data-ber (e.g. "D2 → B2"), data-energy, data-value and data-grant, each with an optional
            small line under it (data-energy-note etc.). Only figures James supplies go here; a
-           tile with no figure for the house shows just its label. -->
+           benefit with no figure for the house shows just its label. -->
       <img class="photo-img job-1 is-on" data-ber="C2 → B1" data-energy="€1,300" data-energy-note="a year" data-value="€25,000" data-grant="€6,050" src="assets/images/finished-house-1800.webp" srcset="assets/images/finished-house-1000.webp 1000w, assets/images/finished-house-1800.webp 1800w" sizes="(min-width: 1024px) 75vw, 100vw" width="1800" height="1147" alt="A Dublin semi-detached house after external wall insulation, with a smooth light render upstairs and a red brick-effect finish downstairs.">
       <img class="photo-img job-5" data-ber="B3 → A3" data-energy="€1,050" data-energy-note="a year" data-value="€31,500" data-grant="€8,050" data-src="assets/images/job-5-1800.webp" data-srcset="assets/images/job-5-1000.webp 1000w, assets/images/job-5-1400.webp 1400w, assets/images/job-5-1800.webp 1800w" sizes="(min-width: 1024px) 75vw, 100vw" width="1800" height="1350" fetchpriority="low" decoding="async" alt="A finished detached house with a red brick front and a white rendered porch.">
       <img class="photo-img job-6" data-ber="B3 → A3" data-energy="€1,700" data-energy-note="a year" data-value="€29,000" data-grant="€8,050" data-src="assets/images/job-6-1800.webp" data-srcset="assets/images/job-6-1000.webp 1000w, assets/images/job-6-1400.webp 1400w, assets/images/job-6-1800.webp 1800w" sizes="(min-width: 1024px) 75vw, 100vw" width="1800" height="1350" fetchpriority="low" decoding="async" alt="A large dormer bungalow after the job, with a smooth light render finish, a covered patio and a pond in the gravel garden.">
@@ -84,26 +84,18 @@
         <button class="photo-dot" type="button" aria-label="Show job 6 of 7" aria-current="false"></button>
         <button class="photo-dot" type="button" aria-label="Show job 7 of 7" aria-current="false"></button>
       </div>
-      <!-- Tablets and laptops: the link to the preview sits on the photo (on phones it's in the card) -->
+      <!-- The benefits for the house in the photo: js/home.js fills each figure from the photo's
+           data-ber etc. as the photos change -->
+      <dl class="photo-ben" aria-label="This home's benefits from insulation">
+        <div><dt>BER Rating</dt><dd><span class="pb-val" data-key="ber" hidden></span> <small class="pb-note" data-key="berNote" hidden></small></dd></div>
+        <div><dt>Energy Savings</dt><dd><span class="pb-val" data-key="energy" hidden></span> <small class="pb-note" data-key="energyNote" hidden></small></dd></div>
+        <div><dt>Property Value Increase</dt><dd><span class="pb-val" data-key="value" hidden></span> <small class="pb-note" data-key="valueNote" hidden></small></dd></div>
+        <div><dt>SEAI Grant</dt><dd><span class="pb-val" data-key="grant" hidden></span> <small class="pb-note" data-key="grantNote" hidden></small></dd></div>
+      </dl>
       <a class="photo-try" href="#visualise" data-vis-open><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M14.5 2.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg>Try a new finish on your home</a>
     </div>
 
-    <div class="hero-cards">
-    <div class="card">
-      <h1 id="hero-title">External wall insulation for Dublin homes</h1>
-      <p class="hero-sub">Warmer rooms, lower bills, up to €8,050 SEAI grant.</p>
-      <h2 class="hero-h2">This Home&rsquo;s benefits from insulation</h2>
-      <ul class="hero-tiles">
-        <li><span class="ht-head"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="f f-ber-a" d="M7 7h16l5 5-5 5H7z"/><path class="f f-ber-c" d="M7 19h22l5 5-5 5H7z"/><path class="f f-ber-e" d="M7 31h28l5 5-5 5H7z"/></svg><span>BER Rating</span></span><span class="ht-body"><strong class="ht-val" data-key="ber" hidden></strong><small class="ht-note" data-key="berNote" hidden></small></span></li>
-        <li><span class="ht-head"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="f f-bolt" d="M27 4 11 27h12l-3 17 17-24H25z"/></svg><span>Energy Savings</span></span><span class="ht-body"><strong class="ht-val" data-key="energy" hidden></strong><small class="ht-note" data-key="energyNote" hidden></small></span></li>
-        <li><span class="ht-head"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="f f-value" d="M9 22 24 9l15 13v20H9z"/><path d="M4 25 24 7l20 18M9 22v20h30V22"/><path class="on-fill" d="M24 37V23M18 29l6-6 6 6"/></svg><span>Property Value Increase</span></span><span class="ht-body"><strong class="ht-val" data-key="value" hidden></strong><small class="ht-note" data-key="valueNote" hidden></small></span></li>
-        <li><span class="ht-head"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="s-euro" d="M39.6 12.5a15 15 0 1 0 0 23M9 20h22M9 28h22"/></svg><span>SEAI Grant</span></span><span class="ht-body"><strong class="ht-val" data-key="grant" hidden></strong><small class="ht-note" data-key="grantNote" hidden></small></span></li>
-      </ul>
-      <p class="hero-note">(All values are estimates and vary between houses)</p>
-      <a class="cta hero-cta" href="#enquire">Get my free quote</a>
-      <a class="hero-alt" href="#visualise" data-vis-open>Try a new finish on your home</a>
-    </div>
-    </div>
+    <h1 class="sr" id="hero-title">External wall insulation for Dublin homes</h1>
   </section>
 
   <!-- "See your home with a new finish": the homeowner adds a photo of their house,
@@ -250,7 +242,7 @@
           </div>
           <p class="vis-ts-ask" hidden>One quick check: tick the box below to carry on.</p>
           <div class="vis-turnstile"></div>
-          <p class="vis-live sr" aria-live="polite"></p>
+          <p class="vis-live sr"></p>
         </div>
       </div>
     </div>
@@ -496,6 +488,6 @@
   </dialog>
 </main>
 
-<script src="js/home.js?v=20261212c"></script>
+<script src="js/home.js?v=20261212d"></script>
 </body>
 </html>
