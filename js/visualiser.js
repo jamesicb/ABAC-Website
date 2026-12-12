@@ -160,38 +160,53 @@
 
   /* ---------- Talking to the server ---------- */
   let tsWidget = null;
+  // The request waiting for a token. Kept here, not in a closure, because the widget
+  // is drawn once and its callbacks must answer whichever request is waiting now.
   let tsWaiting = null;
   const tsAsk = $('.vis-ts-ask');
+  function tsDone(token) {
+    tsAsk.hidden = true;
+    const w = tsWaiting;
+    if (!w) return;
+    tsWaiting = null;
+    clearTimeout(w.timer);
+    w.resolve(token || '');
+  }
   // A Cloudflare Turnstile token for each request, if the site has a key set up
   async function humanToken() {
     const key = state.info && state.info.turnstileSiteKey;
     if (!key) return '';
     try { await loadScript(TURNSTILE); } catch { return ''; }
+    const ts = window.turnstile;
+    if (!ts) return '';
     return new Promise((resolve) => {
-      const done = (t) => {
-        tsAsk.hidden = true;
-        if (tsWaiting) { clearTimeout(tsWaiting.timer); tsWaiting = null; resolve(t || ''); }
-      };
-      tsWaiting = { timer: setTimeout(() => done(''), 30000) };
-      const ts = window.turnstile;
-      if (tsWidget === null) {
-        tsWidget = ts.render($('.vis-turnstile'), {
-          sitekey: key, execution: 'execute', appearance: 'interaction-only', action: 'preview',
-          callback: (t) => done(t),
-          'error-callback': (code) => { console.warn('Turnstile error', code); done(''); },
-          'expired-callback': () => {},
-          // Cloudflare wants the visitor to tick its box: say so, show it, and give them time
-          'before-interactive-callback': () => {
-            tsAsk.hidden = false;
-            say(tsAsk.textContent);
-            if (tsWaiting) { clearTimeout(tsWaiting.timer); tsWaiting.timer = setTimeout(() => done(''), 180000); }
-            requestAnimationFrame(() => tsAsk.scrollIntoView({ block: 'center', behavior: 'smooth' }));
-          },
-        });
-      } else {
-        ts.reset(tsWidget);
+      tsDone('');
+      tsWaiting = { resolve, timer: setTimeout(() => tsDone(''), 30000) };
+      try {
+        if (tsWidget === null) {
+          tsWidget = ts.render($('.vis-turnstile'), {
+            sitekey: key, execution: 'execute', appearance: 'interaction-only', action: 'preview',
+            callback: (t) => tsDone(t),
+            'error-callback': (code) => { console.warn('Turnstile error', code); tsDone(''); },
+            'expired-callback': () => {},
+            // Cloudflare wants the visitor to tick its box: say so, show it, and give them time
+            'before-interactive-callback': () => {
+              if (!tsWaiting) return;
+              tsAsk.hidden = false;
+              say(tsAsk.textContent);
+              clearTimeout(tsWaiting.timer);
+              tsWaiting.timer = setTimeout(() => tsDone(''), 180000);
+              requestAnimationFrame(() => tsAsk.scrollIntoView({ block: 'center', behavior: 'smooth' }));
+            },
+          });
+        } else {
+          ts.reset(tsWidget);
+        }
+        ts.execute(tsWidget);
+      } catch (e) {
+        console.warn('Turnstile', e);
+        tsDone('');
       }
-      ts.execute(tsWidget);
     });
   }
 
