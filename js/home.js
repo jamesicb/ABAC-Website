@@ -32,8 +32,8 @@
     img.addEventListener('load', paint);
   });
 
-  // The benefits panel beside the photo shows the figures for the house in it (data-ber etc. on each photo)
-  const heroTiles = document.querySelector('.hero-ben');
+  // The benefits box on the photo shows the figures for the house in it (data-ber etc. on each photo)
+  const heroTiles = document.querySelector('.photo-ben');
   const heroVals = [...heroTiles.querySelectorAll('.pb-val, .pb-note')];
   let swapTimer = null;
   function showFigures(img) {
@@ -155,6 +155,39 @@
     };
     fitFaq();
     // Text wrapping changes once the web fonts arrive and when the window is resized
+    if (document.fonts) document.fonts.ready.then(refit);
+    addEventListener('resize', refit);
+  }
+
+  /* ---------------- Photo frame: size the benefits box; the call link follows its right edge ---------------- */
+  // On screens wide for their height the photo frame can't use all the width
+  // (see .photo's max-width in css/home.css), so it stops short of the right
+  // edge and the call link moves in to match.
+  const first = document.querySelector('.first');
+  const photo = document.querySelector('.photo');
+  const wide = matchMedia('(min-width: 1024px)');
+  // The benefits box on the photo is as wide as the "Try a new finish" box and twice as tall
+  const tryBox = document.querySelector('.photo-try');
+  function fitHero() {
+    if (tryBox && tryBox.offsetWidth) {
+      photo.style.setProperty('--pill-w', `${tryBox.offsetWidth}px`);
+      photo.style.setProperty('--pill-h', `${tryBox.offsetHeight}px`);
+    }
+    document.documentElement.style.removeProperty('--cut');
+    if (!wide.matches) return;
+    const edge = first.getBoundingClientRect().right - parseFloat(getComputedStyle(first).paddingRight);
+    const spare = edge - photo.getBoundingClientRect().right;
+    if (spare > 0.5) document.documentElement.style.setProperty('--cut', `${Math.round(spare)}px`);
+  }
+  if (first && photo) {
+    let queued = false;
+    const refit = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; fitHero(); });
+    };
+    fitHero();
+    // The "Try a new finish" box changes width once the web fonts arrive
     if (document.fonts) document.fonts.ready.then(refit);
     addEventListener('resize', refit);
   }

@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/home.css?v=20261212e">
+<link rel="stylesheet" href="css/home.css?v=20261212f">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -34,9 +34,8 @@
 
 <main id="main">
   <section class="first wrap" aria-labelledby="hero-title">
-    <div class="hero-row">
     <div class="photo" role="group" aria-label="Finished jobs">
-      <!-- Each photo can carry its own house's figures for the benefits panel beside it (.hero-ben):
+      <!-- Each photo can carry its own house's figures for the benefits box on it (.photo-ben):
            data-ber (e.g. "D2 → B2"), data-energy, data-value and data-grant, each with an optional
            small line under it (data-energy-note etc.). Only figures James supplies go here; a
            benefit with no figure for the house shows just its label. -->
@@ -60,20 +59,15 @@
         <button class="photo-dot" type="button" aria-label="Show job 6 of 7" aria-current="false"></button>
         <button class="photo-dot" type="button" aria-label="Show job 7 of 7" aria-current="false"></button>
       </div>
-    </div>
-
-    <!-- Beside the photo (under it on tablets and phones): the benefits for the house in the
-         photo, which js/home.js fills from its data-ber etc. as the photos change, then the
-         link to "See your home with a new finish" -->
-    <aside class="hero-side" aria-label="This home's benefits from insulation">
-      <dl class="hero-ben">
+      <!-- The benefits for the house in the photo: js/home.js fills each figure from the photo's
+           data-ber etc. as the photos change -->
+      <dl class="photo-ben" aria-label="This home's benefits from insulation">
         <div><dt>BER Rating</dt><dd><span class="pb-val" data-key="ber" hidden></span> <small class="pb-note" data-key="berNote" hidden></small></dd></div>
         <div><dt>Energy Savings</dt><dd><span class="pb-val" data-key="energy" hidden></span> <small class="pb-note" data-key="energyNote" hidden></small></dd></div>
         <div><dt>Property Value Increase</dt><dd><span class="pb-val" data-key="value" hidden></span> <small class="pb-note" data-key="valueNote" hidden></small></dd></div>
         <div><dt>SEAI Grant</dt><dd><span class="pb-val" data-key="grant" hidden></span> <small class="pb-note" data-key="grantNote" hidden></small></dd></div>
       </dl>
-      <a class="hero-try" href="#visualise" data-vis-open><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M14.5 2.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg>Try a new finish on your home</a>
-    </aside>
+      <a class="photo-try" href="#visualise" data-vis-open><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M14.5 2.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg>Try a new finish on your home</a>
     </div>
 
     <h1 class="sr" id="hero-title">External wall insulation for Dublin homes</h1>
@@ -469,6 +463,6 @@
   </dialog>
 </main>
 
-<script src="js/home.js?v=20261212e"></script>
+<script src="js/home.js?v=20261212f"></script>
 </body>
 </html>
