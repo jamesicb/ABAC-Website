@@ -128,7 +128,7 @@
     ai_failed: "Our preview service didn't respond. Please try again in a minute.",
     unavailable: "The preview is resting until next month. We'd still be glad to give you a free quote.",
     limit: "You've reached today's limit of previews. Please try again tomorrow, or ask us for a free quote.",
-    bot: 'Please complete the quick check that you are not a robot, then try again.',
+    bot: "The quick check that you're not a robot didn't finish. Please try again.",
   };
   let retryFn = null;
   function showError(code, message, { retry = null, retryLabel = 'Try again' } = {}) {
@@ -161,19 +161,32 @@
   /* ---------- Talking to the server ---------- */
   let tsWidget = null;
   let tsWaiting = null;
+  const tsAsk = $('.vis-ts-ask');
   // A Cloudflare Turnstile token for each request, if the site has a key set up
   async function humanToken() {
     const key = state.info && state.info.turnstileSiteKey;
     if (!key) return '';
     try { await loadScript(TURNSTILE); } catch { return ''; }
     return new Promise((resolve) => {
-      const done = (t) => { if (tsWaiting) { clearTimeout(tsWaiting.timer); tsWaiting = null; resolve(t || ''); } };
+      const done = (t) => {
+        tsAsk.hidden = true;
+        if (tsWaiting) { clearTimeout(tsWaiting.timer); tsWaiting = null; resolve(t || ''); }
+      };
       tsWaiting = { timer: setTimeout(() => done(''), 30000) };
       const ts = window.turnstile;
       if (tsWidget === null) {
         tsWidget = ts.render($('.vis-turnstile'), {
           sitekey: key, execution: 'execute', appearance: 'interaction-only', action: 'preview',
-          callback: (t) => done(t), 'error-callback': () => done(''), 'expired-callback': () => {},
+          callback: (t) => done(t),
+          'error-callback': (code) => { console.warn('Turnstile error', code); done(''); },
+          'expired-callback': () => {},
+          // Cloudflare wants the visitor to tick its box: say so, show it, and give them time
+          'before-interactive-callback': () => {
+            tsAsk.hidden = false;
+            say(tsAsk.textContent);
+            if (tsWaiting) { clearTimeout(tsWaiting.timer); tsWaiting.timer = setTimeout(() => done(''), 180000); }
+            requestAnimationFrame(() => tsAsk.scrollIntoView({ block: 'center', behavior: 'smooth' }));
+          },
         });
       } else {
         ts.reset(tsWidget);

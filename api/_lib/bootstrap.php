@@ -239,7 +239,7 @@ final class Vis
         $secret = (string) self::$cfg['turnstile_secret'];
         if ($secret === '' && (self::$cfg['provider'] ?? '') === 'mock') return; // local testing only
         $token = (string) ($_POST['turnstile'] ?? '');
-        if ($token === '') self::fail(403, 'bot', 'Please complete the quick check that you are not a robot, then try again.');
+        if ($token === '') self::fail(403, 'bot', "The quick check that you're not a robot didn't finish. Please try again.");
         $ch = curl_init('https://challenges.cloudflare.com/turnstile/v0/siteverify');
         curl_setopt_array($ch, [
             CURLOPT_POST => true,
@@ -250,7 +250,7 @@ final class Vis
         $res = json_decode((string) curl_exec($ch), true);
         curl_close($ch);
         if (!is_array($res) || empty($res['success'])) {
-            self::fail(403, 'bot', 'Please complete the quick check that you are not a robot, then try again.');
+            self::fail(403, 'bot', "The quick check that you're not a robot didn't finish. Please try again.");
         }
     }
 
