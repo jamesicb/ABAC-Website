@@ -159,10 +159,10 @@
     addEventListener('resize', refit);
   }
 
-  /* ---------------- Photo frame: size the benefits box; badges follow its right edge ---------------- */
+  /* ---------------- Photo frame: size the benefits box; the call link follows its right edge ---------------- */
   // On screens wide for their height the photo frame can't use all the width
   // (see .photo's max-width in css/home.css), so it stops short of the right
-  // edge and the badges move in to match.
+  // edge and the call link moves in to match.
   const first = document.querySelector('.first');
   const photo = document.querySelector('.photo');
   const wide = matchMedia('(min-width: 1024px)');
