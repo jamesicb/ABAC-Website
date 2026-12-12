@@ -690,6 +690,7 @@ label:has(.vis-radio:focus-visible) { outline: 3px solid var(--green-2); outline
 .vis-note { padding: 10px 14px; border-left: 3px solid var(--outline); font-size: var(--fs-label); color: var(--muted); }
 .vis-turnstile:empty { display: none; }
 .vis-turnstile { margin-top: 12px; }
+.vis-ts-ask { margin: 16px 0 0; padding: 12px 16px; border-radius: 12px; background: #fff6dc; color: #5c4200; font-weight: 600; }
 
 @media (min-width: 700px) {
   .vis-panel { padding: 32px; border-radius: 24px; }
