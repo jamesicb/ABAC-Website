@@ -26,10 +26,8 @@
   --fs-head: clamp(26px, 2vw, 30px);
   --display: "Lexend", "Segoe UI", system-ui, sans-serif;
   --body: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
-  /* Quote card width and how far it sits in from the page edge. The logo
-     uses these too, so its left side lines up with the card's. */
+  /* Used in sizing the photo's height (the width a card beside it once took) */
   --card-w: clamp(380px, 32vw, 520px);
-  --card-x: 0px;
   color-scheme: light;
 }
 
@@ -52,10 +50,6 @@ svg { flex: none; }
 .head-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 80px; }
 .brand {
   display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--navy);
-  /* The cards over the photo are drawn smaller than their layout width
-     (--s on .first), with their visible left side 8.5% of that width
-     in from where they're placed, so the logo lines up with them. */
-  margin-left: calc(var(--card-x) + var(--card-w) * .085);
 }
 /* The logo: the sun disc and lettering from James's van artwork, on a clear
    background with the lettering in navy */
@@ -106,10 +100,6 @@ svg { flex: none; }
    in, is roughly 16:9, and the card overlaps its left edge, centred on it. */
 .first {
   --overlap: clamp(90px, 8vw, 130px);
-  /* The cards over the photo are drawn at this size. On screens wide for
-     their height, js/home.js raises it to use the room the photo can't
-     (see .photo's max-width), as far as the photo's height allows. */
-  --s: .612;
   /* Base photo height: 16:9.2 of the width it had before the cards were
      shrunk the last time (it now starts further left), kept between 500px and 600px
      unless the screen is tall enough for more. On short laptop screens the
@@ -128,10 +118,9 @@ svg { flex: none; }
      starts 12px below the logo */
   margin-top: 2px;
 }
-/* Starts where the cards overlap it by the same amount as before they were
-   last shrunk (84.7% = 8.5% in + 61.2% wide + the old 15% overlap) */
+/* Full width of the page, in line with the logo */
 .photo {
-  position: relative; margin-left: calc(var(--card-w) * (var(--s) + .235) - var(--overlap));
+  position: relative;
   height: var(--photo-h); overflow: hidden; border-radius: 24px; background: var(--pale);
   /* Never wider than the 4:3 photos need at --fit, so they have no blurred
      strips; on screens wide for their height the frame stops short of the
@@ -142,9 +131,6 @@ svg { flex: none; }
      than the frame isn't zoomed right in; any room left at its sides is
      filled with a blurred copy of it */
   --fit: .78;
-  /* How far the cards reach over the photo's left edge: a photo narrower
-     than the frame is centred in the part they leave clear */
-  --cl: calc(var(--card-w) * .1);
 }
 /* Drawn over the photos rather than on them, so it stays steady while they fade */
 .photo::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--outline); border-radius: inherit; pointer-events: none; }
@@ -158,7 +144,7 @@ svg { flex: none; }
   --dh: max(100cqh, min(100cqw / var(--r, 1.5), 100cqh / var(--fit)));
   --dw: calc(var(--dh) * var(--r, 1.5));
   position: absolute; max-width: none; width: var(--dw); height: var(--dh);
-  left: calc((100cqw - var(--dw)) * var(--px, .5) + min(var(--cl), max(0px, 100cqw - var(--dw))) * (1 - var(--px, .5)));
+  left: calc((100cqw - var(--dw)) * var(--px, .5));
   top: calc((100cqh - var(--dh)) * var(--py, .4));
   object-fit: cover;
   opacity: 0; transition: opacity .8s ease;
@@ -177,9 +163,8 @@ svg { flex: none; }
 .photo-img.job-6 { --py: .35; }
 .photo-img.job-7 { --py: .36; }
 /* The two squarest photos would still be narrower than the frame, so they
-   show a little less of their height and sit at its right edge: what's left
-   of their blurred strip is on the left, behind the cards */
-@media (min-width: 1024px) { .photo-img:is(.job-2, .job-7) { --px: 1; --fit: .71; } }
+   show a little less of their height */
+@media (min-width: 1024px) { .photo-img:is(.job-2, .job-7) { --fit: .71; } }
 @media (prefers-reduced-motion: reduce) { .photo-img, .photo-bg { transition: none; } }
 
 .photo-ctl {
@@ -194,38 +179,7 @@ svg { flex: none; }
 .photo-dot[aria-current="true"]::before { width: 18px; background: var(--white); }
 .photo-dot[aria-current="true"] { width: 30px; }
 
-/* The card over the photo ("This Home’s benefits from insulation"), drawn
-   at 0.612 of its size (10%, then 15%, then 20% smaller), with its left side
-   kept in line with the logo, within 16px of the photo's top and bottom. */
-.hero-cards {
-  position: absolute; z-index: 5; top: 16px;
-  left: calc(clamp(16px, 5vw, 80px) + var(--card-x)); width: var(--card-w);
-  min-height: calc((var(--photo-h) - 32px) / var(--s));
-  display: flex; flex-direction: column;
-  /* Shifted left by (100% - 8.5% - --s), so the visible left side stays 8.5% in */
-  transform: translateX(calc((var(--s) - .915) * 100%)) scale(var(--s)); transform-origin: 100% 0;
-  /* Outlines here are rings rather than borders: browsers round borders to whole
-     pixels before the scale, which left them fainter than the others */
-  --ring: calc(1px / var(--s));
-  /* Text in the card is set this much bigger, so that drawn at 0.612 it comes
-     out at the page's type sizes */
-  --k: calc(1 / .612);
-}
-.card { background: var(--white); border-radius: 24px; box-shadow: 0 0 0 var(--ring) var(--outline), 0 10px 40px rgba(15, 39, 66, .16); }
-.card {
-  padding: 32px;
-  /* Its middle sits 10% of the photo's height above the photo's middle where
-     there's room; otherwise as near that as it can without going within 16px
-     of the photo's top or bottom. If it's taller than the
-     photo less those 16px gaps, it's centred on the photo instead. */
-  transform: translateY(clamp(min(0px, calc(((var(--photo-h) - 32px) / var(--s) - 100%) / 2)), calc((var(--photo-h) * .4 - 16px) / var(--s) - 50%), calc((var(--photo-h) - 32px) / var(--s) - 100%)));
-}
-.card h1, .quote2 h2 { margin: 0; font-family: var(--display); font-weight: 600; font-size: var(--fs-head); line-height: 1.1; letter-spacing: -0.03em; color: var(--ink); text-wrap: balance; }
-/* The page's headline (what we do, for whom) and its payoff, then the
-   heading over this home's figures, at the page's sizes (see --k) */
-.card h1 { font-size: calc(var(--fs-head) * var(--k)); }
-.hero-sub { margin: 8px 0 0; font-size: calc(var(--fs-body) * var(--k)); line-height: 1.4; color: var(--muted); text-wrap: pretty; }
-.hero-h2 { margin: 22px 0 0; font-family: var(--display); font-weight: 600; font-size: calc(var(--fs-body) * var(--k)); line-height: 1.3; letter-spacing: -0.01em; color: var(--ink); text-wrap: balance; }
+.quote2 h2 { margin: 0; font-family: var(--display); font-weight: 600; font-size: var(--fs-head); line-height: 1.1; letter-spacing: -0.03em; color: var(--ink); text-wrap: balance; }
 .card-sub { margin: 10px 0 20px; font-size: var(--fs-body); line-height: 1.4; color: var(--muted); text-wrap: pretty; }
 /* What happens after the form is sent */
 .form-next { margin: -14px 0 20px; font-size: var(--fs-body); line-height: 1.45; color: var(--ink); text-wrap: pretty; }
@@ -256,15 +210,6 @@ svg { flex: none; }
 .lead-form[aria-busy="true"] .cta { opacity: .7; }
 .form-foot { margin: 0; font-size: var(--fs-label); color: var(--muted); }
 
-/* "This Home’s benefits from insulation": four small benefit tiles, two by two.
-   The card is drawn smaller on laptops and tablets, so the labels start big. */
-.hero-tiles { container-type: inline-size; list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: auto minmax(72px, auto); gap: 12px; }
-/* Each tile has a heading (icon and title) over the figure for the house in the
-   photo. Tiles share their rows, so the headings line up even when one wraps. */
-.hero-tiles li { grid-row: span 2; display: grid; grid-template-rows: auto 1fr; grid-template-rows: subgrid; row-gap: 0; background: var(--pale); border-radius: 16px; box-shadow: inset 0 0 0 var(--ring) var(--outline); text-align: center; color: var(--navy); }
-/* Tile titles are labels; the figure under each is the answer */
-.ht-head { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 13px 6px 11px; box-shadow: 0 var(--ring) 0 #ccd7e6; font-size: calc(var(--fs-label) * var(--k)); font-weight: 600; line-height: 1.2; }
-
 /* ---------- Heading under the photo (and over the testimonials) ---------- */
 .why h2, .reviews h2 {
   margin: 0 auto; padding-top: 4px; padding-bottom: 44px; text-align: center;
@@ -287,40 +232,25 @@ svg { flex: none; }
 .svc:hover { background: var(--pale); }
 .svc:hover svg { transform: translateY(-3px); }
 /* Benefit icons, on the tiles and in their pop-ups */
-.svc svg, .more-icon, .hero-tiles svg { width: 64px; height: 64px; fill: none; stroke: var(--navy-2); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
-:is(.svc svg, .more-icon, .hero-tiles svg) .f { fill: #cfe0f2; }
-:is(.svc svg, .more-icon, .hero-tiles svg) .f-bolt { fill: #ffd60a; }
-:is(.svc svg, .more-icon, .hero-tiles svg) .f-leaf { fill: #85bb65; }
-:is(.svc svg, .more-icon, .hero-tiles svg) .f-value { fill: #2563eb; }
-:is(.svc svg, .more-icon, .hero-tiles svg) .f-uplift { fill: #7c5ac7; }
+.svc svg, .more-icon { width: 64px; height: 64px; fill: none; stroke: var(--navy-2); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+:is(.svc svg, .more-icon) .f { fill: #cfe0f2; }
+:is(.svc svg, .more-icon) .f-bolt { fill: #ffd60a; }
+:is(.svc svg, .more-icon) .f-leaf { fill: #85bb65; }
+:is(.svc svg, .more-icon) .f-value { fill: #2563eb; }
+:is(.svc svg, .more-icon) .f-uplift { fill: #7c5ac7; }
 /* BER label bars: A green, C yellow, E orange */
-:is(.svc svg, .more-icon, .hero-tiles svg) .f-ber-a { fill: #2e9e4f; }
-:is(.svc svg, .more-icon, .hero-tiles svg) .f-ber-c { fill: #f2c200; }
-:is(.svc svg, .more-icon, .hero-tiles svg) .f-ber-e { fill: #ef7d2d; }
-:is(.svc svg, .more-icon, .hero-tiles svg) .s-euro { stroke: var(--green); stroke-width: 4.5; }
+:is(.svc svg, .more-icon) .f-ber-a { fill: #2e9e4f; }
+:is(.svc svg, .more-icon) .f-ber-c { fill: #f2c200; }
+:is(.svc svg, .more-icon) .f-ber-e { fill: #ef7d2d; }
+:is(.svc svg, .more-icon) .s-euro { stroke: var(--green); stroke-width: 4.5; }
 /* The arrow and smile sit on the darker fills, so they're drawn in white */
-:is(.svc svg, .more-icon, .hero-tiles svg) .on-fill { stroke: var(--white); }
-.hero-tiles svg { flex: none; width: 36px; height: 36px; }
-/* When the tiles are narrow (under about 200px each) the icon sits above the
-   title, so the title gets the full width */
-@container (max-width: 412px) { .ht-head { flex-direction: column; gap: 6px; padding: 12px 8px 10px; } }
-/* Button under the tiles, as wide as the two tiles together; it jumps to the
-   quote form beside the FAQs */
-.hero-cta { display: grid; place-items: center; margin-top: 12px; min-height: calc(48px * var(--k)); font-size: calc(var(--fs-body) * var(--k)); text-decoration: none; }
-/* The two "Get my free quote" buttons (in the card and on the quote form) are
-   in the sun logo's golds, with navy text (white on gold would be too faint to read) */
-:is(.hero-cta, .lead-form .cta, .vis-quote) { background: linear-gradient(90deg, #f6c437, #edb313); color: var(--navy); }
-:is(.hero-cta, .lead-form .cta, .vis-quote):hover { background: linear-gradient(90deg, #edb313, #dba30d); }
-/* Under it, a quieter text link to "See your home with a new finish" */
-.hero-alt {
-  display: block; width: fit-content; margin: calc(10px * var(--k)) auto 0; padding: calc(4px * var(--k)) calc(6px * var(--k));
-  font-weight: 600; font-size: calc(var(--fs-body) * var(--k)); line-height: 1.3; text-align: center; text-wrap: balance;
-  color: var(--navy-2); text-decoration: underline; text-decoration-thickness: calc(1.5px * var(--k)); text-underline-offset: calc(4px * var(--k));
-}
-.hero-alt:hover { color: var(--navy); }
-/* On tablets and laptops the card has no room for it, so it sits on the photo,
-   just above the photo controls */
-.hero-alt { display: none; }
+:is(.svc svg, .more-icon) .on-fill { stroke: var(--white); }
+/* The "Get my free quote" buttons are in the sun logo's golds, with navy
+   text (white on gold would be too faint to read) */
+:is(.lead-form .cta, .vis-quote) { background: linear-gradient(90deg, #f6c437, #edb313); color: var(--navy); }
+:is(.lead-form .cta, .vis-quote):hover { background: linear-gradient(90deg, #edb313, #dba30d); }
+/* On the photo, bottom right, just above the photo controls: the link to
+   "See your home with a new finish" */
 .photo-try {
   position: absolute; right: 16px; bottom: 54px; z-index: 2; display: inline-flex; align-items: center; gap: 8px;
   min-height: 44px; padding: 8px 18px 8px 14px; border-radius: 99px; background: var(--white); box-shadow: 0 4px 16px rgba(15, 39, 66, .28);
@@ -328,14 +258,25 @@ svg { flex: none; }
 }
 .photo-try svg { width: 22px; height: 22px; fill: none; stroke: var(--navy-2); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .photo-try:hover { background: var(--pale); }
-/* The figure for the house in the photo; it fades out and back in as the photo changes */
-.ht-body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 8px; }
-/* Equal-width digits, so the figures don't shift about as they change */
-.ht-val { font-family: var(--display); font-weight: 600; font-size: calc(var(--fs-title) * var(--k)); line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--ink); transition: opacity .3s ease; }
-.ht-note { font-size: calc(var(--fs-label) * var(--k)); line-height: 1.3; color: var(--muted); transition: opacity .3s ease; }
-.hero-tiles.is-swapping :is(.ht-val, .ht-note) { opacity: 0; }
-.hero-note { margin: 8px 0 0; text-align: center; font-size: calc(var(--fs-label) * var(--k)); line-height: 1.35; color: var(--muted); text-wrap: balance; }
-.svc sub, .more sub, .hero-tiles sub { font-size: .7em; line-height: 0; }
+/* "This home's benefits from insulation", bottom left on the photo: the four
+   benefits for the house in the photo, two by two, each title over its figure.
+   As wide as the "Try a new finish" box (js/home.js sets --pill-w from it),
+   twice as tall, with the same corners and shadow. */
+.photo-ben {
+  position: absolute; left: 16px; bottom: 16px; z-index: 2; margin: 0;
+  box-sizing: border-box; width: var(--pill-w, 280px); max-width: calc(100% - 32px); height: calc(var(--pill-h, 44px) * 2);
+  display: grid; grid-template-columns: auto auto; justify-content: space-between; align-content: center; gap: 6px 12px;
+  padding: 0 18px; border-radius: calc(var(--pill-h, 44px) / 2); background: var(--white); box-shadow: 0 4px 16px rgba(15, 39, 66, .28);
+}
+.photo-ben > div { display: grid; min-width: 0; }
+.photo-ben dt { font-size: 11.5px; line-height: 1.25; color: var(--muted); white-space: nowrap; }
+.photo-ben dd { margin: 0; white-space: nowrap; line-height: 1.2; }
+/* Equal-width digits, so the figures don't shift about as they change; they
+   fade out and back in as the photo changes */
+.pb-val { font-family: var(--display); font-weight: 600; font-size: 15px; font-variant-numeric: tabular-nums; color: var(--navy); transition: opacity .3s ease; }
+.pb-note { font-size: 11.5px; color: var(--muted); transition: opacity .3s ease; }
+.photo-ben.is-swapping :is(.pb-val, .pb-note) { opacity: 0; }
+.svc sub, .more sub { font-size: .7em; line-height: 0; }
 
 /* ---------- Benefit details pop-up ---------- */
 .more { width: min(480px, calc(100vw - 32px)); max-height: calc(100vh - 32px); padding: 0; border: 0; border-radius: 20px; background: var(--white); color: var(--ink); box-shadow: 0 20px 60px rgba(15, 39, 66, .3); }
@@ -352,8 +293,8 @@ svg { flex: none; }
 .more p.more-note { margin-top: -10px; font-size: var(--fs-label); line-height: 1.45; }
 .more-cta { display: grid; place-items: center; margin-top: 0; text-decoration: none; }
 /* Pop-ups after a quote form is sent (or fails to send) */
-:is(.svc svg, .more-icon, .hero-tiles svg) .f-ok { fill: var(--green); stroke: var(--green); }
-:is(.svc svg, .more-icon, .hero-tiles svg) .f-warn { fill: #d97706; stroke: #d97706; }
+:is(.svc svg, .more-icon) .f-ok { fill: var(--green); stroke: var(--green); }
+:is(.svc svg, .more-icon) .f-warn { fill: #d97706; stroke: #d97706; }
 .more-act { justify-self: stretch; }
 /* Text links only: the "Get my free quote" buttons keep their white text */
 .more a:not(.cta) { color: var(--navy-2); }
@@ -428,12 +369,11 @@ svg { flex: none; }
 /* Tablets: no room for the photo beside the card, so the card sits over
    the left side of a full-width photo. */
 @media (max-width: 1023px) {
-  :root { --card-w: 420px; --card-x: 24px; }
-  .photo { margin-left: 0; max-width: none; --cl: 275px; }
+  :root { --card-w: 420px; }
+  .photo { max-width: none; }
   /* Up to 700px tall on tall tablets */
   .first { --photo-h: clamp(520px, calc(100vh - 213px), 700px); --photo-h: clamp(520px, calc(100svh - 213px), 700px); }
   .photo-img.job-1 { --px: .65; }
-  .card { padding: 28px; }
   .reviews { --rise: 200px; }
   /* FAQs above the form */
   .faq-quote { grid-template-columns: minmax(0, 1fr); gap: 24px; }
@@ -446,21 +386,14 @@ svg { flex: none; }
   .call svg { width: 40px; height: 40px; padding: 10px; }
 }
 
-/* Phones: stack them, with the card overlapping the bottom of the photo. */
+/* Phones: a taller photo, with the benefits box and the "Try a new finish"
+   box stacked, centred, at its bottom, and the photo controls top left */
 @media (max-width: 699px) {
-  .photo { height: auto; aspect-ratio: 4 / 3; border-radius: 22px; --cl: 0px; }
+  .photo { height: auto; aspect-ratio: 4 / 5; border-radius: 22px; }
   .photo-img.job-1 { --px: .5; }
-  /* The card covers the bottom of the photo here, so the controls go top left */
   .photo-ctl { top: 12px; bottom: auto; left: 12px; right: auto; }
-  .hero-cards { position: relative; top: auto; left: auto; transform: none; width: auto; max-width: 600px; min-height: 0; margin: -56px auto 0; --ring: 1px; --k: 1; }
-  .card { transform: none; padding: 28px; border-radius: 22px; }
-  .hero-tiles { grid-auto-rows: auto minmax(76px, auto); }
-  .ht-head { padding: 14px 10px 12px; }
-  .hero-tiles svg { width: 30px; height: 30px; }
-  .hero-cta { min-height: 56px; }
-  .hero-alt { display: block; }
-  .photo-try { display: none; }
-  .hero-h2 { margin-top: 20px; }
+  .photo-ben { left: 50%; bottom: 12px; transform: translateX(-50%); max-width: calc(100% - 24px); }
+  .photo-try { right: auto; left: 50%; bottom: calc(12px + var(--pill-h, 44px) * 2 + 8px); transform: translateX(-50%); white-space: nowrap; }
   .first { margin-top: 0; }
   .brand { margin-left: 0; }
 }
@@ -474,9 +407,7 @@ svg { flex: none; }
   /* All three badges, on their own row under the logo */
   .badges { position: static; flex-basis: 100%; justify-content: center; gap: 10px; }
   .brand-logo { height: 46px; }
-  .photo { aspect-ratio: 1 / 1; border-radius: 18px; }
-  .hero-cards { margin: -48px 8px 0; }
-  .card { padding: 22px 18px; border-radius: 18px; }
+  .photo { border-radius: 18px; }
   .card-sub { margin-bottom: 18px; }
   .first { padding-bottom: 40px; }
   .why h2 { padding-bottom: 32px; }
@@ -503,6 +434,8 @@ svg { flex: none; }
 }
 
 @media (max-width: 380px) {
+  /* Keeps the "Try a new finish" box (and so the benefits box) inside the photo */
+  .photo-try { gap: 6px; padding-inline: 12px 14px; font-size: 15px; }
   .box-split { grid-template-columns: 1fr; }
   .box-split .cell + .cell::before { left: 14px; right: 14px; top: 0; bottom: auto; width: auto; height: 1px; }
   .brand-logo { height: 42px; }

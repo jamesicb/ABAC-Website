@@ -32,9 +32,9 @@
     img.addEventListener('load', paint);
   });
 
-  // The card's tiles show the figures for the house in the photo (data-ber etc. on each photo)
-  const heroTiles = document.querySelector('.hero-tiles');
-  const heroVals = [...heroTiles.querySelectorAll('.ht-val, .ht-note')];
+  // The benefits box on the photo shows the figures for the house in it (data-ber etc. on each photo)
+  const heroTiles = document.querySelector('.photo-ben');
+  const heroVals = [...heroTiles.querySelectorAll('.pb-val, .pb-note')];
   let swapTimer = null;
   function showFigures(img) {
     const fill = () => heroVals.forEach((el) => {
@@ -102,11 +102,6 @@
       goToForm();
     });
   });
-  // The button under the top card's tiles
-  document.querySelector('.hero-cta').addEventListener('click', (e) => {
-    e.preventDefault();
-    goToForm();
-  });
   if (location.hash === '#enquire') nameInput.focus({ preventScroll: true });
 
   /* ---------------- Testimonial cards rise into place when scrolled to ---------------- */
@@ -164,65 +159,35 @@
     addEventListener('resize', refit);
   }
 
-  /* ---------------- Card over the photo: fit it, and keep the section below clear of it ---------------- */
-  // If a screen is too short for the card over the photo, the card hangs
-  // below it. The heading and tiles under the photo then move down just enough
-  // to clear it (the heading only when it's beside the card, not off to its right).
-  const heroCards = document.querySelector('.hero-cards');
-  const whyTitle = document.getElementById('why-title');
-  const svcList = document.querySelector('.svc-list');
+  /* ---------------- Photo frame: size the benefits box; badges follow its right edge ---------------- */
+  // On screens wide for their height the photo frame can't use all the width
+  // (see .photo's max-width in css/home.css), so it stops short of the right
+  // edge and the badges move in to match.
   const first = document.querySelector('.first');
   const photo = document.querySelector('.photo');
-  const mainCard = document.querySelector('.card');
   const wide = matchMedia('(min-width: 1024px)');
-  // On screens wide for their height the photo frame can't use all the width
-  // (see .photo's max-width in css/home.css). The card grows into that room,
-  // keeping its shape, as far as the photo's height allows; whatever is
-  // still left is cut from the right, and the badges move in with the frame.
-  // On screens too short for the card it shrinks a little to stay inside the photo.
+  // The benefits box on the photo is as wide as the "Try a new finish" box and twice as tall
+  const tryBox = document.querySelector('.photo-try');
   function fitHero() {
-    first.style.removeProperty('--s');
+    if (tryBox && tryBox.offsetWidth) {
+      photo.style.setProperty('--pill-w', `${tryBox.offsetWidth}px`);
+      photo.style.setProperty('--pill-h', `${tryBox.offsetHeight}px`);
+    }
     document.documentElement.style.removeProperty('--cut');
-    // Phones: the card sits under the photo, so there's nothing to fit
-    if (getComputedStyle(heroCards).position !== 'absolute') return;
-    const edge = () => first.getBoundingClientRect().right - parseFloat(getComputedStyle(first).paddingRight);
-    const ph = photo.getBoundingClientRect(), m = mainCard.getBoundingClientRect();
-    const s = parseFloat(getComputedStyle(first).getPropertyValue('--s'));
-    // As tall as the photo less 16px at the top and bottom, at most
-    const fit = (ph.height - 32) / m.height;
-    let spare = wide.matches ? edge() - ph.right : 0;
-    // Grow into spare width as far as the height allows; shrink a little if
-    // the card is too tall (not below 85%, so the text stays readable)
-    const k = Math.max(.85, spare > 0.5 ? Math.min(fit, (m.width + spare) / m.width) : Math.min(fit, 1));
-    if (Math.abs(k - 1) > 0.001) first.style.setProperty('--s', (s * k).toFixed(4));
     if (!wide.matches) return;
-    spare = edge() - photo.getBoundingClientRect().right;
+    const edge = first.getBoundingClientRect().right - parseFloat(getComputedStyle(first).paddingRight);
+    const spare = edge - photo.getBoundingClientRect().right;
     if (spare > 0.5) document.documentElement.style.setProperty('--cut', `${Math.round(spare)}px`);
   }
-  function clearCard() {
-    whyTitle.style.marginTop = '';
-    svcList.style.marginTop = '';
-    if (getComputedStyle(heroCards).position !== 'absolute') return;
-    const gap = 24;
-    const card = mainCard.getBoundingClientRect();
-    const text = document.createRange();
-    text.selectNodeContents(whyTitle);
-    const t = text.getBoundingClientRect();
-    if (t.left < card.right + gap && t.right > card.left - gap && t.top < card.bottom + gap) {
-      whyTitle.style.marginTop = `${Math.ceil(card.bottom + gap - t.top)}px`;
-    }
-    const tiles = svcList.getBoundingClientRect();
-    if (tiles.top < card.bottom + gap) svcList.style.marginTop = `${Math.ceil(card.bottom + gap - tiles.top)}px`;
-  }
-  if (heroCards && whyTitle && svcList && first && photo && mainCard) {
+  if (first && photo) {
     let queued = false;
     const refit = () => {
       if (queued) return;
       queued = true;
-      requestAnimationFrame(() => { queued = false; fitHero(); clearCard(); });
+      requestAnimationFrame(() => { queued = false; fitHero(); });
     };
     fitHero();
-    clearCard();
+    // The "Try a new finish" box changes width once the web fonts arrive
     if (document.fonts) document.fonts.ready.then(refit);
     addEventListener('resize', refit);
   }
