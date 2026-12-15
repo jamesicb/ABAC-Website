@@ -283,7 +283,7 @@ svg { flex: none; }
 .more a:not(.cta) { color: var(--blue-deep); }
 .sent-details { justify-self: stretch; margin: 0; padding: 12px 14px; border-radius: 10px; background: var(--pale); text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--fs-label); line-height: 1.5; }
 .sent-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.more .copy { display: inline-flex; align-items: center; border: 0; border-radius: 10px; background: var(--blue-deep); color: var(--white); padding: 10px 16px; font-size: var(--fs-body); font-weight: 600; text-decoration: none; cursor: pointer; }
+.more .copy, .more a.copy { display: inline-flex; align-items: center; border: 0; border-radius: 10px; background: var(--blue-deep); color: var(--white); padding: 10px 16px; font-size: var(--fs-body); font-weight: 600; text-decoration: none; cursor: pointer; }
 
 /* ---------- Testimonials ---------- */
 /* Two columns: cards 1 and 3 on the left, 2 and 4 on the right and lower by
