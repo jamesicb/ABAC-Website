@@ -31,6 +31,10 @@ The site uses the Supabase project `tfnjbqnagdfrexoegbdi` (EU, Frankfurt). The t
 
 `SUPABASE_URL` and `SUPABASE_ANON_KEY` at the top of the "Quote form" section of `js/home.js` hold the project URL and its default publishable key. These are safe to have in the page. Never put the `service_role` or secret key in the site. Blank them to send by email only.
 
+### Email alerts from Supabase
+
+`supabase/quote_enquiry_alerts.sql` adds a database trigger: whenever a row lands in `quote_enquiries` (from the page or from `api/enquiry.php`), Supabase emails the details (name, phone as a tap-to-call link, email as a reply link, address, message, time received in Irish time) to everyone in the `quote_alert_recipients` table. Replying to the alert replies to the customer. It sends through Brevo's email API (free up to 300 a day); the Brevo API key is kept in Supabase Vault as `brevo_api_key`, and the sender address in `quote_alert_settings` must be a sender verified in Brevo. To add or remove a co-worker, add or delete a row in Table Editor > `quote_alert_recipients`. If an alert can't be sent the enquiry is still saved; send results show in `net._http_response` for a few hours (status 201 means sent). The setup steps are at the top of the SQL file.
+
 ## See your home with a new finish
 
 A section under the benefit tiles (`#visualise`) where a homeowner adds a photo of
