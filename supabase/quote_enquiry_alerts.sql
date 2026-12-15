@@ -15,7 +15,10 @@
 --   from vault.secrets where name = 'brevo_api_key';
 --
 -- The sender (alert_sender below) must be a sender address verified in
--- Brevo > Senders, Domains & Dedicated IPs > Senders.
+-- Brevo > Senders, Domains & Dedicated IPs > Senders. To switch it later
+-- (for example to fiona.abac@gmail.com once that is verified in Brevo):
+--
+--   update public.quote_alert_settings set sender_email = 'fiona.abac@gmail.com';
 --
 -- Who gets the alerts: Table Editor > quote_alert_recipients. Add a row to
 -- add someone, delete their row to stop. Nobody outside the dashboard can
@@ -49,7 +52,7 @@ create table if not exists public.quote_alert_settings (
 );
 alter table public.quote_alert_settings enable row level security;
 revoke all on table public.quote_alert_settings from anon, authenticated;
-insert into public.quote_alert_settings (sender_email) values ('fiona.abac@gmail.com')
+insert into public.quote_alert_settings (sender_email) values ('jameswhelanicb32@gmail.com')
 on conflict (id) do nothing;
 
 create or replace function public.notify_quote_enquiry()
