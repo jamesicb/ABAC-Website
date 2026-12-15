@@ -61,9 +61,16 @@ The link to it is on the hero photo on tablets and laptops, and in the card on p
   (`'mode' => 'crop'`). `'describe'` sends the whole photo instead. Either way,
   everything outside the box and its margin is put back exactly as it was.
   Tested on 10 past jobs from EcoMap (December 2026), crop did as well or
-  better on 9 of 10. Each preview is checked to see its outlines still line up
-  with the photo (`Imaging::structureMatch`); if the AI redrew the scene
-  instead, it tries once the other way, and otherwise tells the visitor.
+  better on 9 of 10. The AI sometimes hands the picture back slightly zoomed
+  or moved, more often when many options are picked, which pasted in as it
+  came showed a second roof and doubled windows. So the area sent is cut to a
+  shape the AI makes exactly (`Imaging::toModelShape`), at most 4 labelled
+  reference photos go with it, and the edit is lined back up with the photo
+  before blending (`Imaging::alignTo`, about a second). Each preview is then
+  checked to see its outlines line up with the photo
+  (`Imaging::structureMatch`); if the AI redrew the scene instead, it tries
+  once the other way, and otherwise tells the visitor. To test the line-up
+  without the AI, set `'mock' => ['reframe' => [0.88, 0, 0.06]]`.
 - Limits: 10 previews and 40 photo checks per visitor per day (counted against
   a hashed IP address, cleared after a few days; a preview that fails isn't
   counted), Cloudflare Turnstile against scripts, and a monthly spending cap

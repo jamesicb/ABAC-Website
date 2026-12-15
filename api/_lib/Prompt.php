@@ -4,6 +4,9 @@ declare(strict_types=1);
 /** Turns the homeowner's choices (checked against finishes.json) into the AI instruction. */
 final class Prompt
 {
+    /** Most reference photos sent with one preview. */
+    private const MAX_REFS = 4;
+
     /** @var array<string,mixed> */
     private array $f;
 
@@ -26,11 +29,19 @@ final class Prompt
         $colour = $this->byId($colourList, (string) ($choice['colour'] ?? ''));
         if (!$colour) return null;
 
-        $refs = array_merge($colour['refs'] ?? [], $finish['refs'] ?? []);
+        // Reference photos as [path, what it shows], most important first. Only the
+        // first few are sent: every extra one gives the AI more pictures to mix up.
+        $colourRefs = $colour['refs'] ?? [];
+        $finishLabel = $finish['name'] . ' in ' . $colour['name'];
+        $refs = [];
+        if ($colourRefs) $refs[] = [$colourRefs[0], $finishLabel . ' on another house'];
+        foreach (array_slice($finish['refs'] ?? [], 0, 1) as $r) $refs[] = [$r, 'a close-up of the ' . strtolower($finish['name']) . ' texture'];
+        $spare = array_map(fn ($r) => [$r, $finishLabel], array_slice($colourRefs, 1));
         $summary = [$finish['name'] . ', ' . $colour['name']];
 
         $lines = [];
         $lines[] = 'Edit this photo of a house to show it after external wall insulation.';
+        $lines[] = 'Keep the exact same framing: the house stays the same size and in exactly the same place in the picture, with the roof line, chimney, windows and doors where they are now. Do not zoom, crop, shift, tilt or redraw the house; only refinish its walls and add the details asked for below.';
         if ($mode === 'crop') {
             $lines[] = 'The photo is cropped around one house. Only change the house in the middle of the photo. If parts of neighbouring houses show at the edges, leave them exactly as they are.';
         } elseif ($boxPct) {
@@ -56,7 +67,8 @@ final class Prompt
             $point = $this->byId($this->f['pointing'], (string) ($choice['pointing'] ?? ''));
             if (!$brick || !$point) return null;
             $lines[] = sprintf('Apply genuine brick slips in %s (%s) with %s pointing to %s; the rest of the walls get the main finish.', $brick['name'], $brick['description'], strtolower($point['name']), $area['instruction']);
-            $refs = array_merge($refs, array_slice($brick['refs'] ?? [], 0, 1), array_slice($area['refs'] ?? [], 0, 1));
+            foreach (array_slice($brick['refs'] ?? [], 0, 1) as $r) $refs[] = [$r, $brick['name'] . ' brick slips'];
+            foreach (array_slice($area['refs'] ?? [], 0, 1) as $r) $refs[] = [$r, 'an example of brick slips on ' . strtolower($area['name'])];
             $summary[] = sprintf('%s brick slips (%s, %s pointing)', $area['name'], $brick['name'], strtolower($point['name']));
         }
 
@@ -67,24 +79,27 @@ final class Prompt
             $opt = $this->byId($this->f['details'][$list], (string) ($choice[$key] ?? 'none'));
             if (!$opt || $opt['id'] === 'none' || empty($opt['instruction'])) continue;
             $details[] = $opt['instruction'];
-            $refs = array_merge($refs, array_slice($opt['refs'] ?? [], 0, 1));
+            foreach (array_slice($opt['refs'] ?? [], 0, 1) as $r) $refs[] = [$r, $opt['name'] . ($key === 'sills' ? ' sills' : ($key === 'quoins' ? ' quoins' : ''))];
             $summary[] = ($key === 'sills' ? $opt['name'] . ' sills' : $opt['name'] . ($key === 'quoins' ? ' quoins' : ''));
             if ($key === 'sills') $sills = true; else $raised = true;
         }
-        if ($details) $lines[] = 'Also add: ' . implode('; ', $details) . '.' . ($raised ? ' Quoins and bands are in the same finish and colour as the walls.' : '');
+        if ($details) $lines[] = 'Also add: ' . implode('; ', $details) . '.' . ($raised ? ' Quoins and bands are in the same finish and colour as the walls.' : '') . ' Add these onto the existing walls without moving or resizing the roof, windows or doors to make room for them.';
 
         $lines[] = 'Keep everything else unchanged: roof, chimneys, gutters, downpipes, windows (same number, size, position, panes and frame colour), doors, porch, garden, driveway, walls and railings, cars, sky, lighting, camera angle and framing.';
         $lines[] = 'Because the insulation adds thickness to the walls, show slightly deeper window and door reveals' . ($sills ? '.' : ' and new sills.');
         $lines[] = 'The result must look like a real photograph taken at the same moment. Do not add or remove anything.';
-        $lines[] = 'The first image is the photo to edit. The other images only show the finishes to use: do not copy anything else from them.';
 
-        // Keep the first few references that exist on disk (each adds a little cost)
-        $refs = array_values(array_unique($refs));
-        $files = [];
-        foreach ($refs as $r) {
+        // Keep the first few references that exist on disk (each adds a little cost
+        // and one more picture to confuse), and say what each one is for
+        $files = []; $labels = [];
+        foreach (array_merge($refs, $spare) as [$r, $label]) {
             $p = $root . '/' . ltrim((string) $r, '/');
-            if (is_file($p) && count($files) < 5) $files[] = $p;
+            if (!is_file($p) || in_array($p, $files, true) || count($files) >= self::MAX_REFS) continue;
+            $files[] = $p;
+            $labels[] = 'image ' . (count($files) + 1) . ' shows ' . $label;
         }
+        $lines[] = 'The first image is the photo to edit, and your result must keep its framing.'
+            . ($labels ? ' The other images only show the finishes to use (' . implode('; ', $labels) . '): copy only the finish from them, never their house, shape or framing.' : '');
         return ['text' => implode("\n", $lines), 'refs' => $files, 'summary' => implode('; ', $summary)];
     }
 
