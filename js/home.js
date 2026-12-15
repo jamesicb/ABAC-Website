@@ -189,11 +189,26 @@
     const insert = (r) => fetch(`${SUPABASE_URL.replace(/\/+$/, '')}/rest/v1/quote_enquiries`, {
       method: 'POST', headers, body: JSON.stringify(r), signal,
     });
-    let res = await insert(message ? { ...row, message } : row);
-    // Until the message column is added (supabase/quote_enquiries.sql), save the rest;
-    // the emailed copy still carries the message
-    if (res.status === 400 && message) res = await insert(row);
-    if (!res.ok) throw new Error(`Supabase HTTP ${res.status}`);
+    try {
+      let res = await insert(message ? { ...row, message } : row);
+      // Until the message column is added (supabase/quote_enquiries.sql), save the rest;
+      // the emailed copy still carries the message
+      if (res.status === 400 && message) res = await insert(row);
+      if (!res.ok) throw new Error(`Supabase HTTP ${res.status}`);
+    } catch (err) {
+      if (signal.aborted) throw err;
+      // The browser couldn't reach Supabase (a blocker, privacy setting or bad
+      // connection): have the website's own server save it instead (api/enquiry.php)
+      console.warn('Quote form: saving straight to Supabase failed, trying the website server', err);
+      const res = await fetch('api/enquiry.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...row, message }),
+        signal,
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok || body.ok !== true) throw new Error(body.error || `enquiry.php HTTP ${res.status}`);
+    }
   }
 
   async function sendEmail(kind, data, signal) {
@@ -311,7 +326,9 @@
         await Promise.any([saveToSupabase(kind, data, abort.signal), sendEmail(kind, data, abort.signal)]);
         form.reset();
         sentOk.showModal();
-      } catch {
+      } catch (err) {
+        // Both ways failed: the reasons go to the browser console to help track it down
+        console.error('Quote form: the enquiry did not send', err && err.errors ? err.errors : err);
         showFallback(kind, text);
       } finally {
         clearTimeout(timer);

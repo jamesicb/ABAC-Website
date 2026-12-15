@@ -20,10 +20,10 @@ Run locally with any static server, for example `python3 -m http.server 8080`, t
 
 Both quote forms (the top card and the one beside the FAQs) work the same way. Each enquiry is sent two ways at once, and the visitor sees the thank-you pop-up (James's wording) if either one gets through:
 
-- **Supabase.** Saved as a row in the `quote_enquiries` table (name, phone, email, address, message, which form, the time it came in, and a `contacted` tick box for the team). Read them in the Supabase dashboard under Table Editor > `quote_enquiries`.
+- **Supabase.** Saved as a row in the `quote_enquiries` table (name, phone, email, address, message, which form, the time it came in, and a `contacted` tick box for the team). Read them in the Supabase dashboard under Table Editor > `quote_enquiries`. If the visitor's browser can't reach Supabase itself (an ad or privacy blocker, a flaky connection), the page hands the enquiry to the website's own server instead (`api/enquiry.php`), which saves the same row.
 - **Email.** Posted to FormSubmit (`https://formsubmit.co/ajax/fiona.abac@gmail.com`). The first time it is used, FormSubmit emails fiona.abac@gmail.com an activation link; emails arrive once that link is clicked.
 
-If both fail, a pop-up shows the phone number and a copy of their details to email instead.
+If both fail, the reasons are written to the browser console ("Quote form: the enquiry did not send") and a pop-up shows the phone number and a copy of their details to email instead.
 
 ### Supabase setup
 
