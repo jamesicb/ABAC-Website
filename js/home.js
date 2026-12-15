@@ -167,6 +167,8 @@
   const SUPABASE_ANON_KEY = 'sb_publishable_YAYhL3jvYUOkC0zZqc7CRw_-E-zueFx';
   const QUOTE_EMAIL = 'fiona.abac@gmail.com';
   const FORM_ENDPOINT = `https://formsubmit.co/ajax/${QUOTE_EMAIL}`;
+  // Also copied in on every enquiry email (comma-separate to add more)
+  const QUOTE_CC = 'jameswhelanicb32@gmail.com';
 
   async function saveToSupabase(kind, data, signal) {
     if (!SUPABASE_URL || !SUPABASE_ANON_KEY) throw new Error('Supabase not set up');
@@ -220,6 +222,7 @@
         _subject: `${kind} from ${data.name}`,
         _template: 'table',
         _captcha: 'false',
+        ...(QUOTE_CC ? { _cc: QUOTE_CC } : {}),
         ...(data.email ? { _replyto: data.email } : {}),
       }),
       signal,
