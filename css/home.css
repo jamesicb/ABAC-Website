@@ -2,14 +2,16 @@
    photo of a finished house on the right with the quote card overlapping
    its left edge, then a pale row of service tiles. */
 :root {
-  /* The brand blue (James's brighter blue, from the logo lettering), replacing
-     the old dark navy #0f2742 / #173a63 everywhere it showed */
-  --navy: #488cca;
-  --navy-2: #488cca;
-  --blue: #3a7bb8;
-  /* A deeper step of the same blue for small text and links, so they stay
-     readable (4.5:1 or better) on white and stone */
-  --blue-deep: #2d6aa6;
+  /* The brand blue: James's van blue, Dodger Blue #3DA1FD, replacing the old
+     dark navy #0f2742 / #173a63 on the header, icons, fills and outlines */
+  --navy: #3da1fd;
+  --navy-2: #3da1fd;
+  /* A slightly deeper step of the same blue for headings and figures
+     (3.6:1 on white, enough for large text) */
+  --blue: #1f8ae8;
+  /* A deeper step again for small text, links and white-text buttons, so
+     they stay readable (4.5:1 or better) on white, pale blue and stone */
+  --blue-deep: #0b6bc0;
   --green: #1f8a5b;
   --green-2: #27a46d;
   --ink: #15233a;
@@ -181,11 +183,11 @@ svg { flex: none; }
 
 .cta {
   margin-top: 8px; width: 100%; min-height: 58px; border: 0; border-radius: 12px; cursor: pointer;
-  background: linear-gradient(90deg, var(--navy-2), var(--blue)); color: var(--white);
+  background: linear-gradient(90deg, var(--blue), var(--blue-deep)); color: var(--white);
   /* Semibold, as text on a coloured fill looks thinner */
   font-family: var(--display); font-weight: 600; font-size: var(--fs-body);
 }
-.cta:hover { background: linear-gradient(90deg, var(--blue), var(--blue-deep)); }
+.cta:hover { background: linear-gradient(90deg, var(--blue-deep), #0a5aa3); }
 .lead-form[aria-busy="true"] .cta { opacity: .7; }
 .form-foot { margin: 0; font-size: var(--fs-label); color: var(--muted); }
 
@@ -201,7 +203,7 @@ svg { flex: none; }
 .services { padding-bottom: 56px; }
 .svc-list { list-style: none; margin: 0 auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
 .svc-list li { display: grid; overflow: hidden; background: var(--white); border: 1px solid var(--outline); border-radius: 16px; }
-.svc { display: flex; flex-direction: column; align-items: center; gap: 22px; width: 100%; padding: 52px 16px 46px; border: 0; background: none; text-align: center; font-family: inherit; font-size: var(--fs-title); font-weight: 400; color: var(--navy); cursor: pointer; transition: background .2s; }
+.svc { display: flex; flex-direction: column; align-items: center; gap: 22px; width: 100%; padding: 52px 16px 46px; border: 0; background: none; text-align: center; font-family: inherit; font-size: var(--fs-title); font-weight: 400; color: var(--blue); cursor: pointer; transition: background .2s; }
 .svc:focus-visible { outline: 3px solid var(--navy-2); outline-offset: -3px; border-radius: 16px; }
 .svc-label { display: grid; gap: 6px; }
 .svc-label > span:first-child { font-weight: 600; }
@@ -244,7 +246,7 @@ svg { flex: none; }
 .hero-ben dd { margin: 0; line-height: 1.15; }
 /* Equal-width digits, so the figures don't shift about as they change; they
    fade out and back in as the photo changes */
-.pb-val { font-family: var(--display); font-weight: 600; font-size: clamp(20px, 1.7vw, 26px); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; color: var(--navy); transition: opacity .3s ease; }
+.pb-val { font-family: var(--display); font-weight: 600; font-size: clamp(20px, 1.7vw, 26px); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; color: var(--blue); transition: opacity .3s ease; }
 .pb-note { font-size: var(--fs-label); color: var(--muted); transition: opacity .3s ease; }
 .hero-ben.is-swapping :is(.pb-val, .pb-note) { opacity: 0; }
 /* The rounded "Try a new finish on your home" link, pale blue on the white panel */
@@ -279,7 +281,7 @@ svg { flex: none; }
 .more a:not(.cta) { color: var(--blue-deep); }
 .sent-details { justify-self: stretch; margin: 0; padding: 12px 14px; border-radius: 10px; background: var(--pale); text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--fs-label); line-height: 1.5; }
 .sent-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.more .copy { display: inline-flex; align-items: center; border: 0; border-radius: 10px; background: var(--navy-2); color: var(--white); padding: 10px 16px; font-size: var(--fs-body); font-weight: 600; text-decoration: none; cursor: pointer; }
+.more .copy { display: inline-flex; align-items: center; border: 0; border-radius: 10px; background: var(--blue-deep); color: var(--white); padding: 10px 16px; font-size: var(--fs-body); font-weight: 600; text-decoration: none; cursor: pointer; }
 
 /* ---------- Testimonials ---------- */
 /* Two columns: cards 1 and 3 on the left, 2 and 4 on the right and lower by
@@ -297,7 +299,7 @@ svg { flex: none; }
 .rev-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 40%; background: var(--pale); }
 .rev-body { display: grid; gap: 14px; padding: 20px 22px 22px; }
 .rev-stars { width: 110px; height: 22px; fill: #fbbc04; }
-.rev-lead { margin: 0; font-family: var(--display); font-weight: 600; font-size: var(--fs-title); line-height: 1.3; letter-spacing: -0.01em; color: var(--navy); text-wrap: balance; }
+.rev-lead { margin: 0; font-family: var(--display); font-weight: 600; font-size: var(--fs-title); line-height: 1.3; letter-spacing: -0.01em; color: var(--blue); text-wrap: balance; }
 .rev-quote { display: grid; gap: 10px; margin: 0; }
 .rev-quote p { margin: 0; font-size: var(--fs-body); line-height: 1.55; color: var(--ink); }
 .rev-name { margin: 2px 0 0; font-size: var(--fs-label); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
@@ -329,7 +331,7 @@ svg { flex: none; }
 .faq-item[open] summary { padding-bottom: 10px; }
 .faq-item summary::-webkit-details-marker { display: none; }
 .faq-item summary:focus-visible { outline: 3px solid var(--navy-2); outline-offset: 4px; border-radius: 8px; }
-.faq-item h3 { margin: 0; font-family: var(--display); font-weight: 500; font-size: var(--fs-title); line-height: 1.35; color: var(--navy); }
+.faq-item h3 { margin: 0; font-family: var(--display); font-weight: 500; font-size: var(--fs-title); line-height: 1.35; color: var(--blue); }
 .faq-arrow { flex: none; width: 36px; height: 36px; padding: 8px; background: var(--white); border: 1px solid #ccd7e6; border-radius: 50%; fill: none; stroke: var(--navy); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s ease, background-color .2s ease; }
 .faq-item summary:hover .faq-arrow { background: #dbe7f5; }
 .faq-item[open] .faq-arrow { transform: rotate(180deg); }
@@ -469,7 +471,7 @@ svg { flex: none; }
   border: 2px dashed var(--outline); border-radius: 12px; text-align: center; cursor: pointer; transition: background .2s, border-color .2s;
 }
 .vis-drop svg { width: 64px; height: 64px; margin-bottom: 6px; fill: none; stroke: var(--navy-2); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.vis-drop-text { margin: 0; font-family: var(--display); font-weight: 600; font-size: var(--fs-title); color: var(--navy); }
+.vis-drop-text { margin: 0; font-family: var(--display); font-weight: 600; font-size: var(--fs-title); color: var(--blue); }
 .vis-drop:hover, .vis-drop.is-over { background: var(--white); border-color: var(--navy-2); }
 .vis-drop.is-off { cursor: default; opacity: .6; }
 .vis-drop .vis-small { margin: 0; }
@@ -578,7 +580,7 @@ label:has(.vis-radio:focus-visible) { outline: 3px solid var(--green-2); outline
 /* Colours in even columns, two on a phone */
 .vis-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 128px), 1fr)); gap: 8px; }
 .vis-pill { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border-radius: 99px; background: var(--white); box-shadow: inset 0 0 0 1.5px var(--field); cursor: pointer; line-height: 1.25; }
-.vis-pill:has(:checked) { background: var(--navy-2); box-shadow: none; color: var(--white); font-weight: 600; }
+.vis-pill:has(:checked) { background: var(--blue-deep); box-shadow: none; color: var(--white); font-weight: 600; }
 .vis-swatch { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px 6px 7px; border-radius: 99px; background: var(--white); box-shadow: inset 0 0 0 1.5px var(--field); cursor: pointer; line-height: 1.25; }
 .vis-chip { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(15, 39, 66, .22); }
 .vis-swatch:has(:checked) { background: var(--pale); box-shadow: inset 0 0 0 2.5px var(--navy-2); font-weight: 600; }
