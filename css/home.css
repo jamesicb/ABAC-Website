@@ -58,8 +58,8 @@ svg { flex: none; }
 .brand {
   display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--navy);
 }
-/* The logo: the sun disc and the one-line "Absolute Acrylics" wordmark from
-   James's artwork, on a clear background with the lettering in white */
+/* The logo: the 18-point sun, the "Absolute Acrylics" wordmark from James's
+   artwork and "Insulation Professionals" at half its size, all in white lettering */
 .brand-logo { flex: none; width: auto; height: 60px; }
 /* Tap-to-call: the number with a phone icon, at the right, in line with the benefits panel's right edge. Tablets
    show the icon alone and phones a "Call" button. */
