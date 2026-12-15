@@ -639,8 +639,8 @@ label:has(.vis-radio:focus-visible) { outline: 3px solid var(--green-2); outline
 @media (min-width: 1024px) {
   .vis-panel { padding: 36px 40px 40px; }
   .vis-body { grid-template-columns: minmax(0, 1.5fr) minmax(340px, 1fr); gap: 36px; align-items: start; }
-  /* The photo stays in view while the finish options scroll */
-  .vis-stage { position: sticky; top: 16px; min-height: 420px; padding: 16px; }
+  /* The photo stays put at the top of its column while the finish options scroll past */
+  .vis-stage { min-height: 420px; padding: 16px; }
   .vis-before { max-height: min(74vh, 720px); }
   .vis-drop { min-height: 420px; }
 }
