@@ -25,6 +25,16 @@ final class MockProvider implements ImageEditor, PhotoChecker
         $calls++;
         $flip = $this->cfg['flip'] ?? '';
         if ($flip === 'always' || ($flip === 'once' && $calls === 1)) imageflip($img, IMG_FLIP_HORIZONTAL);
+        // For testing the line-up step: the picture handed back zoomed out and moved
+        // down, as the real AI sometimes does (shows as a second roof if pasted in as is)
+        if (!empty($this->cfg['reframe'])) {
+            [$s, $dx, $dy] = (array) $this->cfg['reframe'] + [0.88, 0.0, 0.06];
+            $w = imagesx($img); $h = imagesy($img);
+            $out = imagecreatetruecolor($w, $h);
+            imagefill($out, 0, 0, imagecolorallocate($out, 200, 200, 205));
+            imagecopyresampled($out, $img, (int) round($w * (1 - $s) / 2 + $dx * $w), (int) round($h * (1 - $s) / 2 + $dy * $h), 0, 0, (int) round($w * $s), (int) round($h * $s), $w, $h);
+            $img = $out;
+        }
         return ['jpeg' => Imaging::jpeg($img, 85), 'cost_usd' => 0.0];
     }
 
