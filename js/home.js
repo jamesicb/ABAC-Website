@@ -91,16 +91,9 @@
     quoteBox.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
     nameInput.focus({ preventScroll: true });
   }
-  document.querySelectorAll('.svc[aria-controls]').forEach((tile) => {
-    const dlg = document.getElementById(tile.getAttribute('aria-controls'));
-    tile.addEventListener('click', () => dlg.showModal());
-    // A click on the dimmed backdrop (outside the box) closes it
-    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
-    dlg.querySelector('.more-cta').addEventListener('click', (e) => {
-      e.preventDefault();
-      dlg.close();
-      goToForm();
-    });
+  // The quote button under the benefit cards goes to the form and puts the cursor in it
+  document.querySelectorAll('.ben-quote').forEach((btn) => {
+    btn.addEventListener('click', (e) => { e.preventDefault(); goToForm(); });
   });
   if (location.hash === '#enquire') nameInput.focus({ preventScroll: true });
 
