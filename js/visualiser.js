@@ -104,7 +104,7 @@
     frame.hidden = step === 'photo';
     frame.dataset.mode = step;
     hideAlert();
-    if (step === 'house') drawBox();
+    if (step === 'house' || step === 'finish') drawBox();
     if (focus) {
       const h = $(`.vis-pane[data-pane="${step}"] h3`);
       if (h) h.focus({ preventScroll: true });
@@ -388,6 +388,8 @@
   }
 
   /* ---------- Step 2: the box around the house ---------- */
+  // The box can be moved on the house step and again while choosing the finish
+  const canAdjust = () => state.step === 'house' || state.step === 'finish';
   function drawBox() {
     const [x0, y0, x1, y1] = state.box;
     frame.style.setProperty('--x0', `${x0 * 100}%`);
@@ -424,7 +426,7 @@
 
   let drag = null;
   box.addEventListener('pointerdown', (e) => {
-    if (state.step !== 'house' || e.button > 0) return;
+    if (!canAdjust() || e.button > 0) return;
     e.preventDefault();
     const h = e.target.dataset && e.target.dataset.h;
     drag = { h, start: at(e), box: [...state.box], id: e.pointerId, moved: false };
@@ -452,7 +454,7 @@
 
   // No dragging needed: a tap outside the box moves its nearest corner there
   photo.addEventListener('click', (e) => {
-    if (state.step !== 'house') return;
+    if (!canAdjust()) return;
     const [x, y] = at(e);
     const [x0, y0, x1, y1] = state.box;
     const h = (Math.abs(y - y0) < Math.abs(y - y1) ? 'n' : 's') + (Math.abs(x - x0) < Math.abs(x - x1) ? 'w' : 'e');
@@ -461,7 +463,7 @@
 
   let sayBoxTimer = 0;
   box.addEventListener('keydown', (e) => {
-    if (state.step !== 'house') return;
+    if (!canAdjust()) return;
     const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
     if (!d) return;
     e.preventDefault();

@@ -505,10 +505,10 @@ svg { flex: none; }
 .vis-handle[data-h="ne"] { left: 100%; top: 0; cursor: nesw-resize; }
 .vis-handle[data-h="sw"] { left: 0; top: 100%; cursor: nesw-resize; }
 .vis-handle[data-h="se"] { left: 100%; top: 100%; cursor: nwse-resize; }
-.vis-frame[data-mode="house"] :is(.vis-box, .vis-shade) { display: block; }
-.vis-frame[data-mode="house"] .vis-photo { cursor: crosshair; }
-/* While choosing the finish the box stays as a reminder, lighter */
-.vis-frame[data-mode="finish"] .vis-shade { display: block; box-shadow: 0 0 0 200vmax rgba(15, 39, 66, .28); outline: 2px solid rgba(255, 255, 255, .85); }
+.vis-frame:is([data-mode="house"], [data-mode="finish"]) :is(.vis-box, .vis-shade) { display: block; }
+.vis-frame:is([data-mode="house"], [data-mode="finish"]) .vis-photo { cursor: crosshair; }
+/* While choosing the finish the box stays, with a lighter shade, and can still be moved */
+.vis-frame[data-mode="finish"] .vis-shade { box-shadow: 0 0 0 200vmax rgba(15, 39, 66, .28); }
 
 /* Before and after: the divider shows the photo on its left, the preview on its right */
 .vis-frame[data-mode="preview"] { cursor: ew-resize; }

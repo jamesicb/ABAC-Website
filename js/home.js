@@ -354,7 +354,7 @@
       if (loaded) return;
       loaded = true;
       const s = document.createElement('script');
-      s.src = 'js/visualiser.js?v=20261216p';
+      s.src = 'js/visualiser.js?v=20261216crop';
       s.async = true;
       document.head.append(s);
     };
