@@ -584,6 +584,8 @@
       quoins: val('quoins'),
       band: val('band'),
       sills: val('sills'),
+      // The photo check saw brick on the ground floor now: the preview must cover it
+      brickNow: !!state.brick,
     };
   }
 
