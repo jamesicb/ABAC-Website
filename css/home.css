@@ -595,6 +595,7 @@ label:has(.vis-radio:focus-visible) { outline: 3px solid var(--green-2); outline
 .vis-pill:has(:checked) { background: var(--blue-deep); box-shadow: none; color: var(--white); font-weight: 600; }
 .vis-swatch { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px 6px 7px; border-radius: 99px; background: var(--white); box-shadow: inset 0 0 0 1.5px var(--field); cursor: pointer; line-height: 1.25; }
 .vis-chip { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(15, 39, 66, .22); }
+.vis-code { display: block; font-size: var(--fs-label); font-weight: 400; color: var(--muted); letter-spacing: .02em; }
 .vis-swatch:has(:checked) { background: var(--pale); box-shadow: inset 0 0 0 2.5px var(--navy-2); font-weight: 600; }
 .vis-blurb { margin: 8px 0 0 !important; }
 .vis-brick-note { margin: -2px 0 10px !important; }

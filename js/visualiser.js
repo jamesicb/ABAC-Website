@@ -9,7 +9,7 @@
   root.dataset.ready = '1';
 
   const API = 'api/';
-  const FINISHES = 'assets/finishes/finishes.json';
+  const FINISHES = 'assets/finishes/finishes.json?v=20261216q';
   const HEIC_LIB = 'js/vendor/heic2any.min.js';
   const TURNSTILE = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
   const MAX_RAW = 40 * 1024 * 1024; // what we accept from the phone or computer
@@ -489,7 +489,10 @@
     const kids = [input];
     if (img) kids.push(el('img', { src: img, alt: '', loading: 'lazy', decoding: 'async', width: 160, height: 110 }));
     if (swatch) kids.push(el('span', { class: 'vis-chip', style: `--c:${swatch}`, 'aria-hidden': 'true' }));
-    kids.push(el('span', { class: 'vis-name' }, label));
+    // An NCS colour code, as in "Pink beige (2005-Y70R)", goes on its own small line
+    const code = cls === 'vis-swatch' && /^(.+) \((\d{4}-[A-Z0-9]+)\)$/.exec(label);
+    if (code) kids.push(el('span', { class: 'vis-name' }, code[1], ' ', el('span', { class: 'vis-code' }, code[2])));
+    else kids.push(el('span', { class: 'vis-name' }, label));
     if (blurb) kids.push(el('span', { class: 'vis-card-blurb' }, blurb));
     return el('label', { class: cls }, ...kids);
   }

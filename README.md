@@ -86,6 +86,16 @@ colours, pointing, brick areas and details. Each has reference photos (in
 change finishes there; no code changes are needed. Lines marked `needsReview`
 were written from photos and need checking by Absolute Acrylics.
 
+In December 2026 the colours and blends seen on the EcoMap jobs were added:
+eleven NCS acrylic colours plus Bright White, four dash blends (white with 10%
+black, with 10% barleycorn, with 5% red and 5% black, and white on an ivory
+base), and Warm Blend, Aegean, Anthracite Grey, Natural Red & Cream Blend and
+charcoal stacked stone in the brick colours.
+Their reference photos are cropped from the EcoMap after photos, and each has a
+`seenOn` note saying which jobs it came from. Their swatches are close
+approximations of the NCS codes, not exact matches. `js/visualiser.js` loads
+the file with a `?v=` tag, so change that tag whenever this file changes.
+
 ### Settings on Hostinger
 
 The settings live in one file outside `public_html`, never in the repository:
