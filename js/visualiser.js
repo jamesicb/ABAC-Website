@@ -9,7 +9,7 @@
   root.dataset.ready = '1';
 
   const API = 'api/';
-  const FINISHES = 'assets/finishes/finishes.json?v=20261216a';
+  const FINISHES = 'assets/finishes/finishes.json?v=20261216b';
   const HEIC_LIB = 'js/vendor/heic2any.min.js';
   const TURNSTILE = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
   const MAX_RAW = 40 * 1024 * 1024; // what we accept from the phone or computer
