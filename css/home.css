@@ -223,7 +223,8 @@ svg { flex: none; }
   line-height: 1.2; letter-spacing: -0.03em; color: var(--ink); text-wrap: balance;
 }
 .ben-intro { max-width: 60ch; margin: 8px auto 32px; text-align: center; font-size: 18px; line-height: 1.5; color: var(--muted); text-wrap: balance; }
-.ben-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; align-items: start; }
+/* Cards side by side share a height, so a row always looks even */
+.ben-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; align-items: stretch; }
 .ben { display: flex; gap: 16px; padding: 24px; background: var(--white); border: 1px solid var(--outline); border-radius: 16px; }
 .ben-icon { flex: none; width: 32px; height: 32px; margin-top: 1px; fill: none; stroke: var(--blue-deep); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 /* The one yellow accent per icon, from the sun logo's gold */
