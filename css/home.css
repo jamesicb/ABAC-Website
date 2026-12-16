@@ -305,6 +305,8 @@ svg { flex: none; }
 .pb-note { font-size: var(--fs-label); color: var(--muted); transition: opacity .3s ease; }
 .hero-ben.is-swapping :is(.pb-val, .pb-note) { opacity: 0; }
 /* The rounded "What would YOUR Home look like Insulated" link, pale blue on the white panel */
+/* Small disclaimer under the figures (James's wording) */
+.hero-note { margin: -10px 0 16px; font-size: 12px; line-height: 1.35; color: var(--muted); }
 .hero-try {
   display: flex; align-items: center; justify-content: center; gap: 8px;
   min-height: 48px; padding: 8px 12px; white-space: nowrap; border-radius: 99px; background: var(--pale); box-shadow: inset 0 0 0 1px #d3deeb;
