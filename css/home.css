@@ -232,7 +232,9 @@ svg { flex: none; }
 .ben-icon .ac-s { stroke: #edb313; }
 .ben-body { flex: 1; min-width: 0; }
 .ben h3 { margin: 0; font-family: var(--display); font-weight: 600; font-size: var(--fs-title); line-height: 1.3; letter-spacing: -0.01em; color: var(--ink); }
-.ben-sum { margin: 6px 0 0; font-size: 17px; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
+/* At least two lines, so each card's details control sits on the same line as the one beside it */
+.ben-sum { min-height: 3em; margin: 6px 0 0; font-size: 17px; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
+@media (min-width: 700px) and (max-width: 1023px) { .ben-sum { min-height: 4.5em; } }
 .ben-more { margin-top: 4px; }
 .ben-more summary {
   display: inline-flex; align-items: center; gap: 6px; min-height: 44px; list-style: none; cursor: pointer;
@@ -263,7 +265,7 @@ svg { flex: none; }
   .ben { gap: 14px; padding: 20px; border-radius: 14px; }
   .ben-icon { width: 28px; height: 28px; }
   .ben h3 { font-size: 18px; }
-  .ben-sum { font-size: var(--fs-body); }
+  .ben-sum { min-height: 0; font-size: var(--fs-body); }
   .ben-detail p:not(.ben-note) { font-size: var(--fs-body); }
   .ben-quote { width: 100%; min-width: 0; }
 }
