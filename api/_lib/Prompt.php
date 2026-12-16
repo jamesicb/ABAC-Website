@@ -67,6 +67,10 @@ final class Prompt
             $point = $this->byId($this->f['pointing'], (string) ($choice['pointing'] ?? ''));
             if (!$brick || !$point) return null;
             $lines[] = sprintf('Apply genuine brick slips in %s (%s) with %s pointing to %s; the rest of the walls get the main finish.', $brick['name'], $brick['description'], strtolower($point['name']), $area['instruction']);
+            // Old brick that is already there gets covered too: the insulation goes over it,
+            // so none of the old brick, and no patch of render, may show in that area
+            $lines[] = (!empty($choice['brickNow']) ? 'The ground floor is already partly or fully exposed brick in the photo. ' : '')
+                . 'The new brick slips go over any brick that is there now as well as over any render: replace every bit of existing brickwork in that area with the new slips, so they look fresh and new, in one even colour with crisp, clean pointing, and none of the old brick is left showing. The slips must fill that whole area edge to edge with no gaps, no leftover render and no leftover old brick, and wrap around the outside corners and porch sides so each face is the same brick.';
             foreach (array_slice($brick['refs'] ?? [], 0, 1) as $r) $refs[] = [$r, $brick['name'] . ' brick slips'];
             foreach (array_slice($area['refs'] ?? [], 0, 1) as $r) $refs[] = [$r, 'an example of brick slips on ' . strtolower($area['name'])];
             $summary[] = sprintf('%s brick slips (%s, %s pointing)', $area['name'], $brick['name'], strtolower($point['name']));
@@ -83,9 +87,12 @@ final class Prompt
             $summary[] = ($key === 'sills' ? $opt['name'] . ' sills' : $opt['name'] . ($key === 'quoins' ? ' quoins' : ''));
             if ($key === 'sills') $sills = true; else $raised = true;
         }
+        // Ledges, hoods and bands already on the house get the new finish too, with tidy
+        // ends: a band that stops short or a cut end left showing looks like a glitch
+        $lines[] = 'Any existing ledge, hood, canopy edge or band on the walls (for example over the door, porch or bay window) is covered in the new finish along its whole length. Where it ends at a corner or at the side of the porch, its end is finished neatly in the same finish and returns into the wall: never leave a cut-off or exposed end, a strip of the old surface, or a patch of render showing beside brick slips. Where two finishes meet, the join is a straight, clean line.';
         if ($details) $lines[] = 'Also add: ' . implode('; ', $details) . '.' . ($raised ? ' Quoins and bands are in the same finish and colour as the walls.' : '') . ' Add these onto the existing walls without moving or resizing the roof, windows or doors to make room for them.';
 
-        $lines[] = 'Keep everything else unchanged: roof, chimneys, gutters, downpipes, windows (same number, size, position, panes and frame colour), doors, porch, garden, driveway, walls and railings, cars, sky, lighting, camera angle and framing.';
+        $lines[] = 'Keep everything else unchanged: roof, chimneys, gutters, downpipes, windows (same number, size, position, panes and frame colour), doors, the porch roof, garden, driveway, walls and railings, cars, sky, lighting, camera angle and framing.';
         $lines[] = 'Because the insulation adds thickness to the walls, show slightly deeper window and door reveals' . ($sills ? '.' : ' and new sills.');
         $lines[] = 'The result must look like a real photograph taken at the same moment. Do not add or remove anything.';
 
