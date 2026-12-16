@@ -149,6 +149,7 @@ svg { flex: none; }
 .photo-img.job-10 { --py: .45; }
 .photo-img.job-11 { --py: .4; }
 .photo-img.job-12 { --py: .45; }
+.photo-img.job-13 { --py: .45; }
 /* The two squarest photos would still be narrower than the frame, so they
    show a little less of their height */
 @media (min-width: 1024px) { .photo-img:is(.job-2, .job-10) { --fit: .71; } }
@@ -165,6 +166,12 @@ svg { flex: none; }
 .photo-dot::before { content: ""; width: 8px; height: 8px; border-radius: 99px; background: rgba(255, 255, 255, .55); transition: width .3s, background .3s; }
 .photo-dot[aria-current="true"]::before { width: 18px; background: var(--white); }
 .photo-dot[aria-current="true"] { width: 30px; }
+/* With twelve photos the controls get narrower dots on phones, so they fit inside the photo */
+@media (max-width: 600px) {
+  .photo-ctl { gap: 0; right: 12px; bottom: 12px; }
+  .photo-ctl button { width: 20px; }
+  .photo-dot[aria-current="true"] { width: 28px; }
+}
 
 .quote2 h2 { margin: 0; font-family: var(--display); font-weight: 600; font-size: var(--fs-head); line-height: 1.1; letter-spacing: -0.03em; color: var(--ink); text-wrap: balance; }
 .card-sub { margin: 10px 0 20px; font-size: var(--fs-body); line-height: 1.4; color: var(--muted); text-wrap: pretty; }
