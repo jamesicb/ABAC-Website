@@ -73,6 +73,12 @@ final class Prompt
             $point = $this->byId($this->f['pointing'], (string) ($choice['pointing'] ?? ''));
             if (!$brick || !$point) return null;
             $lines[] = sprintf('Apply genuine brick slips in %s (%s) with %s pointing to %s; the rest of the walls get the main finish.', $brick['name'], $brick['description'], strtolower($point['name']), $area['instruction']);
+            // Where the brick stops: over each ground-floor window and door a soldier course
+            // (bricks on end), then one horizontal course, then the main finish. Going on up
+            // to the first-floor sills looked too tall.
+            if ($area['id'] === 'ground-floor') {
+                $lines[] = 'Height of the brick slips: over the top of each ground-floor window and the front door, lay one row of bricks standing on end (a soldier course), then exactly one ordinary horizontal row of bricks above it, and stop the brick there in one straight level line across the whole front. Everything above that line, including the wall between the ground floor and the first-floor windows, gets the main finish, not brick. Do not run the brick up to the first-floor window sills.';
+            }
             // Old brick that is already there gets covered too: the insulation goes over it,
             // so none of the old brick, and no patch of render, may show in that area
             $lines[] = (!empty($choice['brickNow']) ? 'The ground floor is already partly or fully exposed brick in the photo. ' : '')

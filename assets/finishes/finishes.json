@@ -133,7 +133,7 @@
   ],
   "brickAreas": [
     { "id": "none", "name": "None" },
-    { "id": "ground-floor", "name": "Ground floor", "instruction": "the whole ground floor of the house front, from the ground up to the underside of the first-floor window sills and right across from one corner of the house to the other: every ground-floor wall face, including the walls either side of the front door, the front and sides of any porch and its piers, and the wall under and around any bay window, so that no ground-floor wall is left in render", "refs": ["assets/finishes/brick-slips/job-ground-floor-with-dash.webp"] },
+    { "id": "ground-floor", "name": "Ground floor", "instruction": "the whole ground floor of the house front, from the ground up to just above the tops of the ground-floor windows and front door, and right across from one corner of the house to the other: every ground-floor wall face, including the walls either side of the front door, the front and sides of any porch and its piers, and the wall under and around any bay window, so that no ground-floor wall is left in render", "refs": ["assets/finishes/brick-slips/job-ground-floor-with-dash.webp"] },
     { "id": "plinth", "name": "Plinth band", "instruction": "a plinth band about 450 mm high along the bottom of the walls, just above the ground" },
     { "id": "door-surround", "name": "Door and porch surround", "instruction": "a surround around the front door and porch opening, about one brick-length wide", "refs": ["assets/finishes/brick-slips/job-door-arch.webp"] }
   ],
