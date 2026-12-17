@@ -151,6 +151,7 @@ svg { flex: none; }
 .photo-img.job-12 { --py: .45; }
 .photo-img.job-13 { --py: .45; }
 .photo-img.job-14 { --py: .5; }
+.photo-img.job-15 { --py: .5; }
 /* The two squarest photos would still be narrower than the frame, so they
    show a little less of their height */
 @media (min-width: 1024px) { .photo-img:is(.job-2, .job-10) { --fit: .71; } }
