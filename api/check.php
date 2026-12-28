@@ -24,9 +24,10 @@ TXT;
 
 try {
     $r = vis_provider()->ask($small, $question);
-} catch (Throwable) {
+} catch (Throwable $e) {
+    Vis::aiFailed($e);
     Vis::refundAllowance('checks');
-    Vis::fail(502, 'ai_failed', "We couldn't check your photo just now. Please try again in a minute.");
+    Vis::fail(502, 'ai_failed', "We couldn't check your photo just now. Please try again in a minute.", Vis::aiDetail());
 }
 Vis::recordCost($r['cost_usd'], false);
 

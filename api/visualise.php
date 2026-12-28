@@ -47,7 +47,8 @@ $make = function (string $how) use ($builder, $choice, $x0, $y0, $x1, $y1, $root
             // (a) Send the whole photo with the marked area described in words
             $res = vis_provider()->edit(Imaging::jpeg($img, 90), $refs, $p['text'], Imaging::closestAspect($W, $H));
         }
-    } catch (Throwable) {
+    } catch (Throwable $e) {
+        Vis::aiFailed($e);
         return null;
     }
     $cost = Vis::recordCost($res['cost_usd'], true);
@@ -75,7 +76,7 @@ $tries = [];
 $r = $make($mode);
 if ($r === null) {
     Vis::refundAllowance('previews');
-    Vis::fail(502, 'ai_failed', "Our preview service didn't respond. Please try again in a minute.");
+    Vis::fail(502, 'ai_failed', "Our preview service didn't respond. Please try again in a minute.", Vis::aiDetail());
 }
 $tries[] = [$mode, round($r['match'], 2), $r['moved'] ?? null];
 $used = $mode;
