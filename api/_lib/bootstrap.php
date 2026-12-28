@@ -85,6 +85,21 @@ final class Vis
             + (self::$isTest ? ['debug' => $detail] : []), JSON_UNESCAPED_SLASHES);
     }
 
+    private static string $aiError = '';
+
+    /** Notes why the AI call failed in the server's error log (no photo, no key). */
+    public static function aiFailed(Throwable $e): void
+    {
+        self::$aiError = get_class($e) . ': ' . $e->getMessage();
+        error_log('visualiser AI call failed: ' . self::$aiError);
+    }
+
+    /** The AI error, for test runs only. @return array<string,string> */
+    public static function aiDetail(): array
+    {
+        return self::$isTest && self::$aiError !== '' ? ['detail' => self::$aiError] : [];
+    }
+
     public static function fail(int $status, string $code, string $message, array $extra = []): never
     {
         http_response_code($status);

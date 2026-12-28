@@ -93,11 +93,17 @@ final class GeminiProvider implements ImageEditor, PhotoChecker
         ]);
         $raw = curl_exec($ch);
         $status = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
-        curl_close($ch);
         if ($raw === false || $status >= 400) {
-            // Only the status is kept for the error, never the request (which holds the photo)
-            throw new ProviderError("HTTP $status");
+            // Only the status and Google's own reason are kept, never the request (which holds the photo)
+            $why = $raw === false ? curl_error($ch) : '';
+            $err = is_string($raw) ? json_decode($raw, true) : null;
+            if (is_array($err) && is_array($err['error'] ?? null)) {
+                $why = trim(($err['error']['status'] ?? '') . ' ' . substr((string) ($err['error']['message'] ?? ''), 0, 300));
+            }
+            curl_close($ch);
+            throw new ProviderError(trim("HTTP $status $why"));
         }
+        curl_close($ch);
         $res = json_decode((string) $raw, true);
         if (!is_array($res)) throw new ProviderError('unreadable reply');
         return $res;
